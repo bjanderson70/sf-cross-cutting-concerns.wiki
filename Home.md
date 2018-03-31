@@ -20,7 +20,8 @@ Defining a set of common interfaces and custom metadata withinthe CCC framework 
 
 For example, if we look at a common concern, such as Logging, one can see the two valueseluded to earlier. First, there is the logging interface, ILogger. The interface allows amyriad of logging behavior. For example, Logging supports four different functionalities
 
-1. Logging to System.Debug (accc_ApexLogging->accc_ILogger)
-1. Logging to a custom object, Application_Log (accc_ApexObjectLogging -> accc_ApexLogging)
-1. Logging via Platform Events (accc_ApexPublishEventLogger->accc_ApexLogging)
-1. Turning off Logging (accc_ApexNoOpLogger->accc_ApexLogging)
+1. Logging to System.Debug (_accc_ApexLogging->accc_ILogger_)
+1. Logging to a custom object, Application_Log (_accc_ApexObjectLogging -> accc_ApexLogging_)
+1. Logging via Platform Events (_accc_ApexPublishEventLogger->accc_ApexLogging_)
+1. Turning off Logging (_accc_ApexNoOpLogger->accc_ApexLogging_)
+![logging](sf-cross-cutting-concerns/imgs/logging.png)
