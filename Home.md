@@ -13,7 +13,7 @@ The value lies in being consistent, reliable, reusable and flexible; understandi
 ## Why do it?
 In many object orient languages you will find solid frameworkswhich support these aspects, for example, Java’s Spring, Hibernate, C#’s Spring.Net,NHibernate, just to name a few.  However, I did not find the same in Apex.I found some aspects but not dedicated to JUST cross-cutting concerns. Second, Iconsider these aspects as foundational; where others consider them … boring, not sexy, or not important.
 
-Cross-cutting Concerns (CCC) attempts to providefunctionality that is was arduous in Apex than in other STOOLs[1]. The goal was to apply SOLID[2]principles to allow flexibility to change and reuse.
+Cross-cutting Concerns (CCC) attempts to provide functionality that is was arduous in Apex than in other **STOOLs** (Static Object Oriented Languages). The goal was to apply [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)) principles to allow flexibility to change and reuse.
 
 ## How does it works?
 Defining a set of common interfaces and custom metadata withinthe CCC framework allows one to change/augment aspects at different levels/granularity.The best way to understand the value is with a concrete example.
