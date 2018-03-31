@@ -31,6 +31,6 @@ Second, there is the use of custom metadata. CCC frameworkuses two important asp
 
 Thus, you can change the runtime behavior of Logging. At this time, CCC supportsthree runtime environments:
 
-* Debug [i.e. Are you in a Sandbox?]
-* Test [i.e., Are you running in a Test (Test.isRunning)?]
-* Production (neither item 1 nor 2)
+* **Debug **[i.e. Are you in a Sandbox?]
+* **Test **[i.e., Are you running in a Test (Test.isRunning)?]
+* **Production **(neither item 1 nor 2)
