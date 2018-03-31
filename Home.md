@@ -26,3 +26,11 @@ For example, if we look at a common concern, such as Logging, one can see the tw
 1. Turning off Logging (_accc_ApexNoOpLogger->accc_ApexLogging_)
 
 ![logging](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/logging.png)
+
+Second, there is the use of custom metadata. CCC frameworkuses two important aspects, **(1)** an Object Factory (accc_ApexObjectFactory) and **(2)** aRuntime environment (accc_ApexBaseRuntimeEnvironment).These two classes (which also have a defined interface) allow one to seed (viaa custom metadata object) the object factory with the supported interface.
+
+Thus, you can change the runtime behavior of Logging. At this time, CCC supportsthree runtime environments:
+
+* Debug [i.e. Are you in a Sandbox?]
+* Test [i.e., Are you running in a Test (Test.isRunning)?]
+* Production (neither item 1 nor 2)
