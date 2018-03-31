@@ -24,4 +24,5 @@ For example, if we look at a common concern, such as Logging, one can see the tw
 1. Logging to a custom object, Application_Log (_accc_ApexObjectLogging -> accc_ApexLogging_)
 1. Logging via Platform Events (_accc_ApexPublishEventLogger->accc_ApexLogging_)
 1. Turning off Logging (_accc_ApexNoOpLogger->accc_ApexLogging_)
-![logging](sf-cross-cutting-concerns/imgs/logging.png)
+
+![logging](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/logging.png)
