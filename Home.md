@@ -1,3 +1,4 @@
+![logo](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/logo.png)
 # Welcome to the sf-cross-cutting-concerns wiki!
 
 ### Version 0.9.0.1
