@@ -32,6 +32,6 @@ Second, there is the use of custom metadata. CCC framework uses two important as
 
 Thus, you can change the run-time behavior of Logging. At this time, _CCC_ supports three run-time environments:
 
-* **Debug** (i.e. Are you in a Sandbox?)
+* **Debug** (i.e. Are you in a sandbox?)
 * **Test** (i.e., Are you running in a Test (**Test.isRunning**)?)
-* **Production**(neither item 1 nor 2)
+* **Production** (neither item 1 nor 2)
