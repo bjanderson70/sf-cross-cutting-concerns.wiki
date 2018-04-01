@@ -30,7 +30,7 @@ For example, if we look at a common concern, such as **Logging**, one can see th
 
 Second, there is the use of custom metadata. CCC framework uses two important aspects, **(1)** an Object Factory (_accc_ApexObjectFactory_) and **(2)** a Runtime environment (_accc_ApexBaseRuntimeEnvironment_).These two classes (which also have a defined interface) allow one to seed (via a custom metadata object) the object factory with the supported interface.
 
-Thus, you can change the runtime behavior of Logging. At this time, _CCC _supports three runtime environments:
+Thus, you can change the run-time behavior of Logging. At this time, _CCC_ supports three run-time environments:
 
 * **Debug** (i.e. Are you in a Sandbox?)
 * **Test** (i.e., Are you running in a Test (**Test.isRunning**)?)
