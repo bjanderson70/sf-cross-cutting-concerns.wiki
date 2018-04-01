@@ -7,12 +7,12 @@
 The cross-cutting concerns/aspects consist of security,caching, exception handling, logging, etc. These aspects transcend into other concerns (i.e., layers). In a simple layered architecture you have three common layers: Presentation, Business and Data. The cross-cutting concerns are applicable throughout the architecture layers and it affects the entire application. For example, logging, exception handling and caching are the concerns which are needed in almost every module of an application, hence they are cross-cutting concerns.
 
 ## What is the value?
-Without some framework, or extensible tools, cross-cuttingconcerns are piecemealed, forgotten, or a mish-mash of incongruous parts.Development often forgets these aspects because it is boring or just an after-thought.When you do need these aspects you patch only a portion or where there is aproblem; but not consistently through-out. The foundations become tenuous andleft neglected.
+Without some framework, or extensible tools, cross-cutting concerns are piecemeal, forgotten, or a hodgepodge of incongruous parts.Development often forgets these aspects because it is boring or just an after-thought.When you do need these aspects you patch only a portion or where there is a problem; but not consistently through-out. The foundations become tenuous and left neglected.
 
 The value lies in being consistent, reliable, reusable and flexible; understanding one size does not fit all.
 
 ## Why do it?
-In many object orient languages you will find solid frameworks which support these aspects, for example, Java’s _Spring_, _Hibernate_, C#’s _Spring.Net, NHibernate_, just to name a few.  However, I did not find the same in Apex.I found some aspects but not dedicated to JUST cross-cutting concerns. Second, I consider these aspects as foundational; where others consider them … boring, not sexy, or not important.
+In many object orient languages you will find solid frameworks which support these aspects, for example, Java’s _Spring_, _Hibernate_, C#’s _Spring.Net, NHibernate_, just to name a few.  However, I did not find the same in Apex.I found some aspects but not dedicated to JUST cross-cutting concerns. Second, I consider these aspects as core foundation; where others consider them … boring, not sexy, or not important.
 
 Cross-cutting Concerns (_CCC_) attempts to provide functionality that is was arduous in Apex than in other **STOOLs** (Static Object Oriented Languages). The goal was to apply [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)) principles to allow flexibility to change and reuse.
 
