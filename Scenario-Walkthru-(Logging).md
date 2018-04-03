@@ -10,11 +10,11 @@ Most developers would be writing specific code with entangled logic; making it t
 ![Sample Log](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/sample_log.jpg)
 
 The above code, can work differently, because of inheritance and custom metadata types. Here is how:
-1. _ApexRunEnvironmentSingleton _uses a runtime environment, _accc_ApexBaseRuntimeEnvironment _which inherits from _accc_IApexRunEnvironment_. 
-1. The runtime environment uses a factory, accc_ApexObjectFactory, to define the cross-cutting behavior.
-1. The cross-cutting behavior, is extracted from the custom metadata type (Apex Code Configurations) via the accc_CrossCuttingConfigMgr. 
+1. _ApexRunEnvironmentSingleton_ uses a runtime environment, _accc_ApexBaseRuntimeEnvironment_ which inherits from _accc_IApexRunEnvironment_. 
+1. The runtime environment uses a factory, _accc_ApexObjectFactory_, to define the cross-cutting behavior.
+1. The cross-cutting behavior, is extracted from the custom metadata type (**Apex Code Configurations**) via the _accc_CrossCuttingConfigMgr_. 
 
-The _accc_CrossCuttingConfigMgr class determines which environment (production, test, debug) and reads the data that defines which concrete class to_ support logging.
+The _accc_CrossCuttingConfigMgr_ class determines which environment (production, test, debug) and reads the data that defines which concrete class to_ support logging.
 In the custom metadata type below (Apex Code Configurations), three environments (based on the ‘Label’) are defined with three different loggers (see the red outlined below). The three loggers have different behavior, 
 1.	[**DEBUG**] _accc_ApexObjectLogger_, writes to the Application Log object, 
 2.	[**PROD**] _accc_ApexNoOpLogger_, does not write anything, 
