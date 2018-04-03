@@ -1,0 +1,28 @@
+## High-Level Flow of the Runtime Environment (Logging)
+
+The framework relies on interfaces and custom metadata type to control behavior. In this scenario, the developer is asked to log/write information in their function/method as follows:
+
+* In the test environment write to the Debug Log. 
+* In debug environment, write to the Application Log (custom object).
+* In production, do not write information (no-op).
+
+Most developers would be writing specific code with entangled logic; making it tightly coupled, difficult to maintain, with no reuse, no consistency and error-prone. However, with the use of the CCC framework, you write it ONCE (the same way).
+![Sample Log](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/sample_log.jpg)
+
+The above code, can work differently, because of inheritance and custom metadata types. Here is how:
+1. _ApexRunEnvironmentSingleton _uses a runtime environment, _accc_ApexBaseRuntimeEnvironment _which inherits from _accc_IApexRunEnvironment_. 
+1. The runtime environment uses a factory, accc_ApexObjectFactory, to define the cross-cutting behavior.
+1. The cross-cutting behavior, is extracted from the custom metadata type (Apex Code Configurations) via the accc_CrossCuttingConfigMgr. 
+
+The _accc_CrossCuttingConfigMgr class determines which environment (production, test, debug) and reads the data that defines which concrete class to_ support logging.
+In the custom metadata type below (Apex Code Configurations), three environments (based on the ‘Label’) are defined with three different loggers (see the red outlined below). The three loggers have different behavior, 
+1.	[**DEBUG**] _accc_ApexObjectLogger_, writes to the Application Log object, 
+2.	[**PROD**] _accc_ApexNoOpLogger_, does not write anything, 
+3.	[**TEST**] _accc_ApexLogger_, writes to the system.debug log.
+
+![Apex Code Configuration](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/apex_config_mdt.jpg)
+![Run-time UML Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/runtime_interaction.jpg)
+
+If the behavior needs to be different you can change the associated concrete class in the custom metadata type. For example, in the above scenario, there could be a use case to publish and log events. This can easily be accomplished by defining a new logger, _accc_ApexPublishEventLogger_, which publishes log events (Log_e).
+
+![Platform Event Log UML Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_evt_log.jpg)
