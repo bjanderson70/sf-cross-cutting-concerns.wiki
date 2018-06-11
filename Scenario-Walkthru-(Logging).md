@@ -14,7 +14,7 @@ The above code, can work differently, because of inheritance and custom metadata
 1. The runtime environment uses a factory, _accc_ApexObjectFactory_, to define the cross-cutting behavior.
 1. The cross-cutting behavior, is extracted from the custom metadata type (**Apex Code Configurations**) via the _accc_CrossCuttingConfigMgr_. 
 
-The _accc_CrossCuttingConfigMgr_ class determines which environment (production, test, debug) and reads the data that defines which concrete class to_ support logging.
+The _accc_CrossCuttingConfigMgr_ class determines which environment (production, test, debug) and reads the data that defines which concrete class to support logging.
 In the custom metadata type below (Apex Code Configurations), three environments (based on the ‘Label’) are defined with three different loggers (see the red outlined below). The three loggers have different behavior, 
 1.	[**DEBUG**] _accc_ApexObjectLogger_, writes to the Application Log object, 
 2.	[**PROD**] _accc_ApexNoOpLogger_, does not write anything, 
