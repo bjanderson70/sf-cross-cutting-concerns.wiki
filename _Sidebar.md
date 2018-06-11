@@ -6,4 +6,5 @@
 * [Caching](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Caching)
 * [Factory and Runtime](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Factory-and-Runtime)
 * [Common](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Common)
+* [Custom Metadate Type](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/cmdt)
 ***
