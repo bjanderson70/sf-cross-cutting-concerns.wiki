@@ -20,5 +20,5 @@ Determine how and when to cache is little more challenging. The approach used wa
 ![data-cache-cmdt](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/apex-data-caching-cmdt.png)
 In the example below, caching strategy is  turn on for the _test_ environment, the caching strategy will be passed in the SOQL query along with the data tagged by name, _testName_. Along with the SQOL query, the cache strategy will look for the words **select id from account** . Because there is not Cache Partition selected a default cache partition is used, defaults to _work_.
 ![data-cache-cmdt](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/apex-data-caching-example-cmdt.png)
-Caching Strategy interface is _accc_IApexCacheStrategyInvocation_. The implementation/concrete class is **accc_ApexCacheStrategyInvocation**
+Caching Strategy interface is _accc_IApexCacheStrategyInvocation_. The implementation/concrete class is **accc_ApexCacheStrategyInvocation** . Note, the Time to live in milliseconds is **-1**; which translate to indefinitely. These values can be changed as needed and are checked for correctness when loaded. This is where the _accc_IFallbackResources_ comes into focus for classes and singleton values, default milliseconds, uses _AcccCrossCuttingUtilityData__mdt_ for reference.
 
