@@ -1,2 +1,24 @@
 # Logging
 ![Logging](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/logging.png)
+
+First, all loggers inherent from the logging interface, **ILogger**. There are currently _four_ Logging functionalities
+
+1. Logging to System.Debug (_**accc_ApexLogging**->accc_ILogger_)
+1. Logging to a custom object, Application_Log (_**accc_ApexObjectLogging** -> accc_ApexLogging_)
+1. Logging via Platform Events (_**accc_ApexPublishEventLogger**->accc_ApexLogging_)
+1. Turning off Logging (_**accc_ApexNoOpLogger**->accc_ApexLogging_)
+
+Which logger is used depends upon the configuration; defined in the custom metadata,
+[accc_Apex_Code_Configuration__mdt](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type). 
+
+In addition, you can change the run-time behavior of Logging. At this time, _CCC_ supports three run-time environments:
+
+* **Debug** (i.e. Are you in a sandbox?)
+* **Test** (i.e., Are you running in a Test (**Test.isRunning**)?)
+* **Production** (neither item 1 nor 2)
+
+## Behavior change
+As mentioned above there are four behaviors defined. User can defined new behaviors via inheritance. If there is a need to add new behavior, follow the other implementations such as **accc_ApexPublishEventLogger** or **accc_ApexObjectLogging**.
+
+## Run-time change
+The run-time behavior is changed via configuration as defined on this page [Custom Configuration](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type). 
