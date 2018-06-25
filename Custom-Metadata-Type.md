@@ -1,5 +1,5 @@
 # Use of Custom Metadata Types?
-The cross-cutting concerns/aspects use custom metadata types to allow behavior to be changed at run-time (behavioral). The behavioral aspect acts as the run-time configuration. For those famaliar with Microsoft [MEF](https://docs.microsoft.com/en-us/dotnet/framework/mef/) or [OSGi](https://en.wikipedia.org/wiki/OSGi), this was the behavior attempt to emulate.
+The cross-cutting concerns/aspects use custom metadata types to allow behavior to be changed at run-time (behavioral). The behavioral aspect acts as the run-time configuration. For those famaliar with Microsoft [MEF](https://docs.microsoft.com/en-us/dotnet/framework/mef/) or [OSGi](https://en.wikipedia.org/wiki/OSGi), this was the behavior attempted to emulate.
 
 ## Three Custom Metadata Types Used?
 There are three custom metadata types as shown in the image below.
@@ -18,7 +18,7 @@ For example, in the above configuration, the _production_ environment will log w
 ## _AcccDataCachingDataModel__mdt_?
 Determine how and when to cache is little more challenging. The approach used was to look at two values. First, the SOQL statement. Second, text within the SOQL statement ( via Regex).
 ![data-cache-cmdt](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/apex-data-caching-cmdt.png)
-In the example below, caching strategy is  turn on for the _test_ environment, the caching strategy will be passed in the SOQL query along with the data tagged by name, _testName_. Along with the SQOL query, the cache strategy will look for the words **select id from account** . Because there is not Cache Partition selected a default cache partition is used, defaults to _work_.
+In the example below, caching strategy is  turn on for the _test_ environment, the caching strategy will be passed in the SOQL query along with the data tagged by name, _testName_. Along with the SQOL query, the cache strategy will look for the words **select id from account** . Because there is no Cache Partition selected a default cache partition is used, defaults to _work_.
 ![data-cache-cmdt](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/apex-data-caching-example-cmdt.png)
-Caching Strategy interface is _accc_IApexCacheStrategyInvocation_. The implementation/concrete class is **accc_ApexCacheStrategyInvocation** . Note, the Time to live in milliseconds is **-1**; which translate to indefinitely. These values can be changed as needed and are checked for correctness when loaded. This is where the _accc_IFallbackResources_ comes into focus for classes and singleton values, default milliseconds, uses _AcccCrossCuttingUtilityData__mdt_ for reference.
+Caching Strategy interface is _accc_IApexCacheStrategyInvocation_. The implementation/concrete class is **accc_ApexCacheStrategyInvocation** . Note, the Time to live in milliseconds is **-1**; which translate to indefinitely. These values can be changed as needed and are checked for correctness when loaded. This is where the _accc_IFallbackResources_ comes into focus for classes and singleton values; default milliseconds, uses _AcccCrossCuttingUtilityData__mdt_ for reference.
 
