@@ -16,6 +16,22 @@ In addition, you can change the run-time behavior of Logging. At this time, _CCC
 * **Debug** (i.e. Are you in a sandbox?)
 * **Test** (i.e., Are you running in a Test (**Test.isRunning**)?)
 * **Production** (neither item 1 nor 2)
+## Tracing
+The loggers have the ability invoke tracing. Tracing is a feature that can be enabled or disabled and comes in handy when writing sentinels. For example,
+
+```
+private string getCachePartition(String category, String label) {
+		String partition = accc_ApexConstants.DefaultCachePartitionName_s;
+		accc_DataCachingDataModel.CacheInformation info = this.cacheInformation(category, label);
+		accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('Entered');
+		if ( info != null ) {
+			partition = info.cachePartition;
+		}
+		accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('Exited, partition=' + partition);
+		return partition;
+	} // end of getPartition
+```
+If you writing the system debug log you will see the stack trace as well.
 
 ## Behavior change
 As mentioned above there are four behaviors defined. User can defined new behaviors via inheritance. If there is a need to add new behavior, follow the other implementations such as **accc_ApexPublishEventLogger** or **accc_ApexObjectLogging**.
