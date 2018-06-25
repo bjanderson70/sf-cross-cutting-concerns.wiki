@@ -9,12 +9,14 @@ There are **five* salient classes.
 The above code, can work differently, because of inheritance and custom metadata types. Here is how:
 1. _accc_ApexCacheMgr_ is the runtime controller/engine/facade, that will hides one from more of the granular aspects of caching
 1. There is one Org-level cache _accc_ApexCache_, which uses ORG level caching.
-1. The cross-cutting behavior, is extracted from the custom metadata type (**Apex Code Configurations**) via the _accc_CrossCuttingConfigMgr_. 
+1. _accc_ApexLocalL1Cache_ uses a static _Map_ for reference to common values within a transaction.
+1. _accc_ApexCachePolicyStrategy_, used to determine whether to cache the defined instance (based on SOQL and values using REGEX)
+1. _accc_ApexCacheStrategyInvocation_, is the callee. It does the heavy lifting. It inherits from _accc_IApexCacheStaregyInvocation__, such that the user has finer control of this behavior. 
 
 ### accc_ApexCache Notes
 The default is to use Cache Org and not session. This may change
  
- [Setup](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_class_cache_Org.htm#apex_cache_Org_methods)
+ [Cache Setup](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_class_cache_Org.htm#apex_cache_Org_methods)
  
  ** !!!!!!!! Note: The cache MUST BE SETUP FIRST!!!**
  ** Partition for testing MUST have a _'work'_**
