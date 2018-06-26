@@ -1,5 +1,6 @@
 * [Home](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki)
 * [Scenario](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Scenario-Walkthru-(Logging))
+* [How-to-use](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Quick---How-to-Use---Examples)
 * [Use of Custom Metadata Type](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type)
 * [Exception Handling](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Exception-Handling)
 * [Logging](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Logging)
@@ -7,5 +8,4 @@
 * [Caching](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Caching)
 * [Factory and Runtime](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Factory-and-Runtime)
 * [Common](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Common)
-* [How-to-use](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Quick---How-to-Use---Examples)
 ***
