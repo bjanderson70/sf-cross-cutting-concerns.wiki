@@ -5,7 +5,7 @@
 In production your code should be stable, well tested and functioning. However, this sometimes is not the case. You don’t wish to run the debugger in production nor are you certain where things are breaking.
 The two aspects that come into play are (1) Exception Handling (2) Logging. These two aspects are common aspects, if handled correctly, can make most debugging efforts easier.
 ## Exception Handling 
-Properly wrapping challenging code in a try/catch block is the first step. Please note, handling an exception with an exception handler is NOT always needed. Exception handling is primarily designed to simplify exception handling and management at your application or layer boundaries. The information below provides a high-level view.
+Properly wrapping challenging code in a try/catch block is the first step. Please note, handling an exception with an exception handler is NOT always needed. The primary goal is to simplify exception handling and management at your application or layer boundaries. The information below provides a high-level view.
 ### High-Level Exception Scenario
 In this bad scenario below an exception is caught and not handled.
 ```java
