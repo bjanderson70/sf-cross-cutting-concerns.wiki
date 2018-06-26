@@ -21,6 +21,15 @@ The method,_debug_, shown in the example above, sets the LogLevel. The LogLevel 
 | finest| finest, sets the LogLevel to **FINEST** | accc_ApexEnvironment.getRuntimeEnvironment().logger().finest('Finest detail');
 | write|  write the message; you have to set the specific LogLevel via _loglevel_; the default is **DEBUG** | accc_ApexEnvironment.getRuntimeEnvironment().logger().write('Finest detail');
 
-The logger is defined at run-time. You can control which logger you use and in which environment (test,production,debug) via the custom metadata. 
+The logger is defined at run-time. You can control which logger you use and in which environment (_test_,_production_,_debug_)  via the custom metadata. 
 
 ## How to Change
+The type of logger used is based on environment (_test_,_production_,_debug_) 
+
+* **Debug** (i.e. Are you in a sandbox?)
+* **Test** (i.e., Are you running in a Test (**Test.isRunning**)?)
+* **Production** (neither item 1 nor 2)
+
+This information is controlled in the custom metadata **accc_Apex_Code_Configuration__mdt**.
+![config-ex-cmdt](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/apex-code-config-example-cmdt.png)
+The example above, if you look at _test_ configuration above (outlined in red), you will see that the logging behavior is defined to use _accc_ApexLogger_ (which writes to the system-debug log); while in a production environment, _accc_NoOpLogger_, is defined (which **DOES NOT** write out any data when called).
