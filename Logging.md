@@ -37,11 +37,12 @@ The above granularity applies to the following LogLevel: _INTERNAL_, _ERROR_ and
 
 The granularity of information per LogLevel is a follows:
 
+1. **INTERNAL**, **ERROR** and **FINEST** : contains LogLevel, Class Name, Method Name, Line Number, User-Messsage, Start Time, Start Time (Long), Stack trace
+1. **FINER** : contains LogLevel, Class Name, Method Name, Line Number, User-Messsage,Stack trace
+1. **FINE** : contains LogLevel, Class Name, Method Name, Line Number, User-Messsage
+1. **DEBUG** : contains LogLevel, Class Name, Method Name, User-Messsage
+1. None of the above : contains LogLevel, User-Messsage
 
-1. INTERNAL_, _ERROR_ and _FINEST_ : contains LogLevel, Class Name, Method Name, Line Number, User-Messsage, Start Time, Start Time (Long), Stack trace
-1. Logging to a custom object, Application_Log (_**accc_ApexObjectLogging** -> accc_ApexLogging_)
-1. Logging via Platform Events (_**accc_ApexPublishEventLogger**->accc_ApexLogging_)
-1. Turning off Logging (_**accc_ApexNoOpLogger**->accc_ApexLogging_)
 ## Behavior change
 As mentioned above there are four behaviors defined. User can defined new behaviors via inheritance. If there is a need to add new behavior, follow the other implementations such as **accc_ApexPublishEventLogger** or **accc_ApexObjectLogging**.
 
