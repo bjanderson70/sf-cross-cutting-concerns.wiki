@@ -23,6 +23,22 @@ The method,_debug_, shown in the example above, sets the LogLevel. The LogLevel 
 
 The logger is defined at run-time. You can control which logger you use and in which environment (_test_,_production_,_debug_)  via the custom metadata. 
 
+## Use of Trace
+If you browse through the code you will see me use **trace*. This allows me to see values; but only if _tracing_ is enabled. It is does not give me **ALL** data information (as found with _finest_) but provide a way to perform quick checks.
+```
+public boolean cacheValue(String nameOrLabel, string soqlQuery) {
+		accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('Entered nameOrLabel=' + nameOrLabel + ', soqlQuery=' + soqlQuery );
+
+		if ( string.isBlank(nameOrLabel) ||
+		        string.isBlank(soqlQuery) ) {
+			return false;
+		}
+
+		accc_DataCachingDataModel.CacheInformation cacheInfo = this.findCacheStrategy(nameOrLabel);
+
+		return this.regexSoqlQueryCheck(soqlQuery, cacheInfo);
+	} // end of cacheValue
+```
 ## How to Change
 The type of logger used is based on environment (_test_,_production_,_debug_) 
 
