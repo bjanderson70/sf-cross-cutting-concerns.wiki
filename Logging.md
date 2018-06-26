@@ -31,7 +31,9 @@ private string getCachePartition(String category, String label) {
 		return partition;
 	} // end of getPartition
 ```
-If you writing the system debug log you will see the stack trace as well.
+If you writing the system debug log you will see the stack trace as well. For example, selecting a LogLevel of _Finest_ (custom metadata), you will see the following information in the log.
+![trace-finest](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/cache_finest_level.png)
+The above granularity applies to the following LogLevel: _INTERNAL_, _ERROR_ and _FINEST_ 
 
 ## Behavior change
 As mentioned above there are four behaviors defined. User can defined new behaviors via inheritance. If there is a need to add new behavior, follow the other implementations such as **accc_ApexPublishEventLogger** or **accc_ApexObjectLogging**.
