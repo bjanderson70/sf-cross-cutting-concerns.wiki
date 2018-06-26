@@ -1,14 +1,14 @@
 # Logging
 ![Logging](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/logging.png)
 
-First, all loggers inherent from the logging interface, **ILogger**. There are currently _four_ Logging functionalities
+First, all loggers inherent from the logging interface, **ILogger**. There are currently _four_ Logging behaviours
 
 1. Logging to System.Debug (_**accc_ApexLogging**->accc_ILogger_)
 1. Logging to a custom object, Application_Log (_**accc_ApexObjectLogging** -> accc_ApexLogging_)
 1. Logging via Platform Events (_**accc_ApexPublishEventLogger**->accc_ApexLogging_)
 1. Turning off Logging (_**accc_ApexNoOpLogger**->accc_ApexLogging_)
 
-Which logger is used depends upon the configuration; defined in the custom metadata,
+Which logger used depends upon the configuration; defined in the custom metadata,
 [accc_Apex_Code_Configuration__mdt](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type). 
 
 In addition, you can change the run-time behavior of Logging. At this time, _CCC_ supports three run-time environments:
@@ -31,7 +31,7 @@ private string getCachePartition(String category, String label) {
 		return partition;
 	} // end of getPartition
 ```
-If you writing the system debug log you will see the stack trace as well. For example, selecting a LogLevel of _Finest_ (custom metadata), you will see the following information in the log.
+If you writing the system debug log you will see the stack trace as well. For example, selecting a LogLevel of _Finest_ (custom metadata[AcccCrossCuttingUtilityData__mdt](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type)), you will see the following information in the log.
 ![trace-finest](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/cache_finest_level_detail.png)
 The above granularity applies to the following LogLevel: _INTERNAL_, _ERROR_ and _FINEST_ 
 
