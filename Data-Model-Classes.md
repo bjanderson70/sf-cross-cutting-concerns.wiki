@@ -1,2 +1,67 @@
 # Data Model Classes
 ![Data Model Classes](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/datamodeling.png)
+The Data model encapsulates the custom metadata types. This will allow easier maintenance and change to the underlying implementation (think View-Model, DAO).
+
+The salient classes are:
+* _accc_CrossCuttingConfigMgr_,
+* _accc_CrossCuttingUtilityDataModel_
+* _accc_CrossCuttingConfigDataModel_
+
+## accc_CrossCuttingConfigMgr
+Manages the cross cutting concerns via custom MDT. The Configuration is broken down as follows (name/value pairs), and subject to augmentation:
+ ```
+       Label (Category) --> name/value pairs:
+                  Cache Class, Value
+                  Exception Handling Class, Value
+                  Fallback Resources Class, Value
+                  Logging Class, Value
+ 
+       Where Label is the category such as 'debug', 'production', etc.
+ 
+       The ASSUMPTION is that the following is true:
+ 
+          Cache Class inherits from accc_ICache,
+          Exception Handling Class inherits from accc_IExceptionHandler,
+          Fallback Resources Class inherits from accc_IFallbackResources
+          Logging Class inherits from accc_ILogger
+ 
+      For example,
+ 
+      'debug' --> map <string,string> :
+                                      'cacheClass' : 'accc_ApexCache',
+                                      'loggerClass': 'accc_ApexLogger'
+                                          :
+                                          :
+      'production' --> map <string,string> :
+                                      'cacheClass' : 'accc_ApexSessionCache',
+                                      'loggerClass': 'accc_ApexObjectLogger'
+                                          :
+                                          :
+ 
+```
+## accc_CrossCuttingUtilityDataModel
+External representation of the data utility metadata. Providing a
+ * wrapper around the internal data mapper allows one to vary the metadata w/o having to
+ * change ALL dependencies. [Added layer of indirection to adjust for change]
+## accc_CrossCuttingConfigDataModel
+This model holds the classes (concrete). The data model defines the following DAO:
+```
+CrossCuttingConfigInformation extends accc_BaseMdtDataModel.BaseDataModelInformation {
+
+        public string cacheClass;
+        public String exceptionHandlerClass;
+        public String fallbackResourcesClass;
+        public String loggingClass;
+        public String logFormatterClass;
+        public String cacheStrategyClass;
+        public String cacheStrategyInvocationClass;
+        public String configurationClass;
+        public String exceptionFormatterClass;
+        public String exceptionPolicyHandlerClass;
+        public String previousTransactionResultResourceClass;
+        public String sendEmailChannelClass;
+        public String runtimeEnvironmentClass;
+        public String factoryClass;
+
+    } // end of CrossCuttingConfigInformation
+```
