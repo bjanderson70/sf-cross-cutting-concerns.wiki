@@ -3,12 +3,14 @@
 The framework is meant to be flexible to your needs. However, the are many moving parts that include inheritance, configuration (custom-metadata), various behaviors, etc. This section is not about augmenting or enhancing; but rather, how to use it now.
 
 ## Logging in code
-The most common ask will be logging. There are already **four** [loggers](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Logging). Which logger you use is touched in section, **How to change**. The common ( and consistent) way to log debug information is shown below:
+The most common ask will be logging. There are already **four** [loggers](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Logging). Which logger you use is touched in section, **How to change**. The common ( and consistent) way to log information is shown below:
 
 ```
-accc_ApexEnvironment.getRuntimeEnvironment().logger().debug('Entered');
+accc_ApexEnvironment.getRuntimeEnvironment().logger().write('Entered');
 ```
-The method,_debug_, shown in the example above, sets the LogLevel. The LogLevel defines the amount of additional information written out. The other methods are
+The method,_write_, shown in the example above, uses the default LogLevel (**DEBUG**). The LogLevel defines the amount of additional information written out.  The write behaviour can vary based on it's underlying concrete class and which environment (test,debug,production). The important fact is ... **it does not change nor need to be commented out based on environment!!**
+
+The other methods are
 
 | Method | Comment | Example |
 | - | - | - |
