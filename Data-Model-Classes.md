@@ -3,9 +3,10 @@
 The Data model encapsulates the custom metadata types. This will allow easier maintenance and change to the underlying implementation (think View-Model, DAO).
 
 The salient classes are:
-* _accc_CrossCuttingConfigMgr_,
-* _accc_CrossCuttingUtilityDataModel_
-* _accc_CrossCuttingConfigDataModel_
+* _accc_CrossCuttingConfigMgr_ : provides a wrapper around the configuration information
+* _accc_CrossCuttingUtilityDataModel_ : defines the cross-cutting classes
+* _accc_CrossCuttingConfigDataModel_ : cross-cutting configuration
+* _accc_DataCachingDataModel_ : data caching attributes
 
 ## accc_CrossCuttingConfigMgr
 Manages the cross cutting concerns via custom MDT. The Configuration is broken down as follows (name/value pairs), and subject to augmentation:
@@ -43,6 +44,21 @@ Manages the cross cutting concerns via custom MDT. The Configuration is broken d
 External representation of the data utility metadata. Providing a
  * wrapper around the internal data mapper allows one to vary the metadata w/o having to
  * change ALL dependencies. [Added layer of indirection to adjust for change]
+The DAO looks like:
+```
+public class CrossCuttingUtilityInformation extends accc_BaseMdtDataModel.BaseDataModelInformation {
+
+        public boolean assertTypeIsSoft;
+        public String environmentClass;
+        public integer maxNumberOfItemsInChunks;
+        public boolean triggersAreEnable;
+        public boolean useCachingStrategy;
+        public LoggingLevel loglevel;
+        public boolean showCrossCuttingConcernsInfo;
+        public boolean traceFlagOn;
+
+    }// end of CrossCuttingUtilityInformation
+```
 ## accc_CrossCuttingConfigDataModel
 This model holds the classes (concrete). The data model defines the following DAO:
 ```
@@ -65,3 +81,17 @@ CrossCuttingConfigInformation extends accc_BaseMdtDataModel.BaseDataModelInforma
 
     } // end of CrossCuttingConfigInformation
 ```
+## accc_DataCachingDataModel
+Defines attributes of the Data Caching Model. The DAO (data cache information - view representation , allows for changes) looks like:
+```
+	public class CacheInformation extends accc_BaseMdtDataModel.BaseDataModelInformation {
+
+		public Boolean isCachingEnabled;
+		public String containFields;
+		public integer timeToLiveMS;
+		public string category;
+		public string cachePartition;
+
+	} // end of CacheInformation
+```
+The attributes allow to determine is the item supports caching, what fields it contains (REGex), time to live, category, and cache partition, respectively
