@@ -47,3 +47,37 @@ accc_IApexExceptionHandler handler = accc_ApexRunEnvironmentSingleton.getInstanc
 accc_IConfigurationProvider provider = accc_ApexRunEnvironmentSingleton.getInstance().provider();
 ```
 The above provides the ability to get the cross-cutting interface; though, the one you would use the most is the logging, provider and exception handling. The caching is wrapped in **accc_ApexCacheMgr**.
+
+## accc_CrossCuttingConfigMgr
+Manages the cross cutting concerns via custom MDT. The Configuration is broken down as follows (name/value pairs), and subject to augmentation:
+ ```
+        Label (Category) --> name/value pairs:
+                   Cache Class, Value
+                   Exception Handling Class, Value
+                   Fallback Resources Class, Value
+                   Logging Class, Value
+ 
+        Where Label is the category such as 'debug', 'production', etc.
+ 
+        The ASSUMPTION is that the following is true:
+ 
+           Cache Class inherits from ICache,
+           Exception Handling Class inherits from IExceptionHandler,
+           Fallback Resources Class inherits from IFallbackResources
+           Logging Class inherits from ILogger
+ 
+       For example,
+ 
+       'debug' --> map <string,string> :
+                                       'cacheClass' : 'ApexCache',
+                                       'loggerClass': 'ApexLogger'
+                                           :
+                                           :
+       'production' --> map <string,string> :
+                                       'cacheClass' : 'ApexSessionCache',
+                                       'loggerClass': 'ApexObjectLogger'
+                                           :
+                                           :
+ 
+               :
+```
