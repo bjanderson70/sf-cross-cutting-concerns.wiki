@@ -69,13 +69,13 @@ Manages the cross cutting concerns via custom MDT. The Configuration is broken d
        For example,
  
        'debug' --> map <string,string> :
-                                       'cacheClass' : 'ApexCache',
-                                       'loggerClass': 'ApexLogger'
+                                       'cacheClass' : 'accc_ApexCache',
+                                       'loggerClass': 'accc_ApexLogger'
                                            :
                                            :
        'production' --> map <string,string> :
-                                       'cacheClass' : 'ApexSessionCache',
-                                       'loggerClass': 'ApexObjectLogger'
+                                       'cacheClass' : 'accc_ApexSessionCache',
+                                       'loggerClass': 'accc_ApexNoOpLogger'
                                            :
                                            :
  
