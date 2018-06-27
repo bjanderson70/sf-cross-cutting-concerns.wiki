@@ -12,9 +12,9 @@ Without some framework, or extensible tools, cross-cutting concerns are piecemea
 The value lies in being consistent, reliable, reusable and flexible; understanding one size does not fit all.
 
 ## Why do it?
-In many object orient languages you will find solid frameworks which support these aspects, for example, Java’s _Spring_, _Hibernate_, C#’s _Spring.Net, NHibernate_, just to name a few.  However, I did not find the same in Apex.I found some aspects but not dedicated to JUST cross-cutting concerns. Second, I consider these aspects as core foundation; where others consider them … boring, not sexy, or not important.
+In many object oriented languages you will find solid frameworks which support these aspects. For example, Java’s _Spring_, _Hibernate_, C#’s _Spring.Net, NHibernate_, just to name a few.  However, I did not find a singular Apex framework for just cross-cutting concerns. I found some aspects but not dedicated to JUST cross-cutting concerns. Second, I consider these aspects as core/foundational; where others consider them … boring, not sexy, or not important.
 
-**C**ross-**C**utting **C**oncerns (_CCC_) attempts to provide functionality that is more arduous in Apex than in other **STOOLs** (Static Object Oriented Languages). The goal was to apply [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)) principles to allow flexibility and reuse.
+**A**pex **C**ross-**C**utting **C**oncerns (_ACCC_) attempts to provide functionality that is more arduous in Apex than in other **STOOLs** (Static Object Oriented Languages). The goal was to apply [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)) principles for flexibility and reuse. Hopefully, you will find this to be true.
 
 ## How does it works?
 Defining a set of common interfaces and custom metadata within the _CCC_ framework allows one to change/augment aspects at different levels/granularity.The best way to understand the value is with a concrete example.
@@ -28,10 +28,12 @@ For example, if we look at a common concern, such as **Logging**, one can see th
 
 ![logging](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/logging.png)
 
-Second, there is the use of custom metadata. CCC framework uses two important aspects, **(1)** an Object Factory (_accc_ApexObjectFactory_) and **(2)** a Runtime environment (_accc_ApexBaseRuntimeEnvironment_). These two classes (which also have a defined interface) allow one to seed (via a custom metadata object) the object factory with the supported interface.
+Second, there is the use of custom metadata (run-time configuration). CCC framework uses two important aspects, **(1)** an Object Factory (_accc_ApexObjectFactory_) and **(2)** a Runtime environment (_accc_ApexBaseRuntimeEnvironment_). These two classes (which also have a defined interface) allow one to seed (via a custom metadata object) the object factory with the supported interface.
 
-Thus, you can change the run-time behavior of Logging. At this time, _CCC_ supports three run-time environments:
+In addition, you can change the run-time behavior of Logging in different run-time environments. At this time, _CCC_ supports three run-time environments:
 
 * **Debug** (i.e. Are you in a sandbox?)
 * **Test** (i.e., Are you running in a Test (**Test.isRunning**)?)
 * **Production** (neither item 1 nor 2)
+
+Some may consider this over-indulgence, however, I have found the behavior needed to change when debugging, testing or in production.
