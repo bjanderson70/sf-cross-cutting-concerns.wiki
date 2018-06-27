@@ -32,7 +32,7 @@ This concrete class inherits from accc_IApexFactory. The basic methods are _crea
 As the name denotes, this class follows a singleton pattern and supports the cross-cutting apex run-time. One would use the static method, **getInstance** to get the accc_IApexRunEnvironment. For example, various cross-cutting concerns can be called via:
 ```
 // the logger
-ILogger logger = accc_ApexEnvironment.getRuntimeEnvironment().logger();
+accc_ILogger logger = accc_ApexEnvironment.getRuntimeEnvironment().logger();
 // the caching ability
 accc_ICache cache = accc_ApexRunEnvironmentSingleton.getInstance().cache();
 // the cache policy
@@ -48,6 +48,22 @@ accc_IConfigurationProvider provider = accc_ApexRunEnvironmentSingleton.getInsta
 ```
 The above provides the ability to get the cross-cutting interface; though, the one you would use the most is the logging, provider and exception handling. The caching is wrapped in **accc_ApexCacheMgr**.
 
+## Available Cross-Cutting Behavior
+Below are the available interfaces supported by the Cross-Cutting Concerns:
+
+| Interface| Description|
+| - | - |
+| accc_IApexFactory | responsible for create and add of concrete classes |
+| accc_IConfigurationProvider | responsible for configuration/resources (name/value pairs) , i.e., Custom Setting |
+| accc_ILogger | responsible for logging |
+| accc_IFallbackResources | responsible for fallback resources. These are predefined values that allow one to fallback gracely to |
+| accc_IApexExceptionHandler | responsible for handling exception |
+| accc_ICache | responsible for get/put to cache (Org) |
+| accc_IPreviousTransactionResult | responsible for handling previous transaction results ( error, logging, etc.) |
+| accc_IApexCachePolicyStrategy | responsible for defining a cache strategy |
+| accc_IApexCacheStrategyInvocation | responsible for invocation of the cache strategy handlers |
+| accc_IApexMessageSender | responsible for sending a message ( email, sms, etc.); there is on a concrete email message |
+
 ## accc_CrossCuttingConfigMgr
 Manages the cross cutting concerns via custom MDT. The Configuration is broken down as follows (name/value pairs), and subject to augmentation:
  ```
@@ -61,10 +77,10 @@ Manages the cross cutting concerns via custom MDT. The Configuration is broken d
  
         The ASSUMPTION is that the following is true:
  
-           Cache Class inherits from ICache,
-           Exception Handling Class inherits from IExceptionHandler,
-           Fallback Resources Class inherits from IFallbackResources
-           Logging Class inherits from ILogger
+           Cache Class inherits from accc_ICache,
+           Exception Handling Class inherits from accc_IExceptionHandler,
+           Fallback Resources Class inherits from accc_IFallbackResources
+           Logging Class inherits from accc_ILogger
  
        For example,
  
