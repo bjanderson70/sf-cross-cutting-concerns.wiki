@@ -1,8 +1,8 @@
 # Factory and Runtime
 ![Factory and Runtime](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/factory.png)
 The Factory and Run-time classes are the glue of the framework. The most salient classes are :
-* accc_ApexObjectFactory - responsible for loading the configuration and supplying functions to create and insert
-* accc_ApexRunEnvironmentSingleton - responsible for supporting the common interface contract
+* _accc_ApexObjectFactory_ - responsible for loading the configuration and supplying functions to create and insert
+* _accc_ApexRunEnvironmentSingleton_ - responsible for supporting the common interface contract
 
 ## accc_ApexObjectFactory 
 This concrete class inherits from accc_IApexFactory. The basic methods are _create_ and _add_. The concrete classes that support the interfaces are loaded via _initializeBase_.
@@ -28,4 +28,22 @@ This concrete class inherits from accc_IApexFactory. The basic methods are _crea
 ```
  The concrete class uses __accc_CrossCuttingConfigMgr_ is responsible to pulling in the custom metadata, and creating the instance creators. Instance creators encapsulate the functionality to instantiate a class. A _accc_ApexClassInstanceMgr _ holds the interface name, class name, reference name. The lookup uses either the reference name or the class name. __accc_CrossCuttingConfigMgr_  uses fallback resources to ensure the interface applies to the concrete class. This is important because *accc_ApexRunEnvironmentSingleton* which uses accc_ApexObjectFactory (Has-A) only returns interfaces.
 
-## accc_ApexObjectFactory 
+## accc_ApexRunEnvironmentSingleton
+As the name denotes, this class follows a singleton pattern and supports the cross-cutting apex run-time. One would use the static method, **getInstance** to get the accc_IApexRunEnvironment. For example, various cross-cutting concerns can be called via:
+```
+// the logger
+ILogger logger = accc_ApexEnvironment.getRuntimeEnvironment().logger();
+// the caching ability
+accc_ICache cache = accc_ApexRunEnvironmentSingleton.getInstance().cache();
+// the cache policy
+accc_IApexCachePolicyStrategy theCacheStrategy = accc_ApexRunEnvironmentSingleton.getInstance().cachePolicyStrategy();
+// provides the invocation of the caching strategy ( used to determine HOW to cache (and if to cache)
+accc_IApexCacheStrategyInvocation theCacheStrategyInvocation = accc_ApexRunEnvironmentSingleton.getInstance().cacheStrategyInvocation();
+// provides the ability to add new lookups or create from exisiting ones
+accc_IApexFactory ofactory = accc_ApexRunEnvironmentSingleton.getInstance().objectFactory();
+// provides exception handling , i.e. process 
+accc_IApexExceptionHandler handler = accc_ApexRunEnvironmentSingleton.getInstance().exceptionHandler();
+// holds key/value pairs, assoicated w/ Custom Settings
+accc_IConfigurationProvider provider = accc_ApexRunEnvironmentSingleton.getInstance().provider();
+```
+The above provides the ability to get the cross-cutting interface; though, the one you would use the most is the logging, provider and exception handling. The caching is wrapped in **accc_ApexCacheMgr**.
