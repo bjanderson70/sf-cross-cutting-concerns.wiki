@@ -7,25 +7,23 @@ Caching implementation provides a finer grain of control in order to avoid _cach
 
 There are **five* salient classes.
 The above code, can work differently, because of inheritance and custom metadata types. Here is how:
-1. _accc_ApexCacheMgr_ is the runtime controller/engine/facade, that will hides one from more of the granular aspects of caching
-1. There is one Org-level cache _accc_ApexCache_, which uses ORG level caching.
-1. _accc_ApexLocalL1Cache_ uses a static _Map_ for reference to common values within a transaction.
+1. _accc_ApexCacheMgr_ is the runtime controller/engine/facade, that hides one from more of the granular aspects of caching
+1. There is one Org-level cache handler, _accc_ApexCache_, which uses ORG level caching.
+1. _accc_ApexLocalL1Cache_ is a wrapper to a central static _Map_ for reference to common values within a transaction.
 1. _accc_ApexCachePolicyStrategy_, used to determine whether to cache the defined instance (based on SOQL and values using REGEX)
-1. _accc_ApexCacheStrategyInvocation_, is the callee. It does the heavy lifting. It inherits from _accc_IApexCacheStaregyInvocation__, such that the user has finer control of this behavior. 
+1. _accc_ApexCacheStrategyInvocation_, is the callee. It does the heavy lifting by determining if caching is possible based on flags, SOQL or parameters. It inherits from _accc_IApexCacheStaregyInvocation__, such that the user has finer control of this behavior. 
 
 ### accc_ApexCache Notes
-The default is to use Cache Org and not session. This may change
+The default is to use Org-level and not session cache. This may change
  
  [Cache Setup](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_class_cache_Org.htm#apex_cache_Org_methods)
  
- ** !!!!!!!! Note: The cache MUST BE SETUP FIRST!!!**
- ** Partition for testing MUST have a _'work'_**
+ **!!!!!!!! Note: The cache MUST BE SETUP FIRST!!!**
+ **Partition for testing MUST have a _'work'_**
  
-   The cache handler attempts to use the default cache partition _'local.work'_. However,
-   different partitions may be setup; as such, there are methods to get/put/etc. aspects
-   as related to the specific partition.
+   The cache handler attempts to use the default cache partition _'local.work'_. However, different partitions may be setup; as such, there are methods to get/put/etc. aspects related to the specific partition.
  
-  ** Note, those partitions MUST first be setup prior to access. Otherwise, caching does not work!
+  **Note**, those partitions MUST first be setup prior to access. Otherwise, caching does not work!
  
   [Cache Partition Setup](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_cache_partition_setup.htm)
  
