@@ -29,3 +29,39 @@ The default is to use Cache Org and not session. This may change
  
   [Cache Partition Setup](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_cache_partition_setup.htm)
  
+## How to use the Cache Manager, accc_ApexCacheMgr
+The Cache manager encapsulates all behavioral logic relating to cache management.
+The caching manager uses the run-time environment to determine the,
++ cache strategy
++ cache invocation
++ cache resources
+
+Instead of using all the different cache mechanisms, this class manages most of those aspect for you. Whether to cache or not, simply call the following:
+```
+ accc_ApexCacheMgr mgr = new accc_ApexCacheMgr() ; // default ctor, uses caching strategy
+ SomeData data= new SomeData();
+           :
+ Boolean wasCached = mgr.cache('Data',data); // cache data
+  	   :
+  	   :
+ // assuming the data 'wasCached' == true
+ //
+ data = mgr.cache('Data','somedata');
+```
+
+If you decide just to cache and not using the caching strategy, simply do the following:
+```
+        // define my label ( how you reference the data )
+	String label = 'myCacheLabel';
+        // here is my data
+	Object result = 'mydata I want to cache';
+        // asking for the result here
+        Object myExpected = null;
+	final String expected = null;
+	// do not use caching strategy -- this can be controlled in the custom metadata
+	accc_ApexCacheMgr mgr = new accc_ApexCacheMgr(false);
+	// cache the data
+	Boolean wasCached = mgr.cache(label, result);
+        // get the cache data -- should be 'mydata I want to cache'which means result == myExpected 
+	myExpected = mgr.cache(label);
+```
