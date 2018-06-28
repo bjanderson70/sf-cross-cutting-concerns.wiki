@@ -96,3 +96,16 @@ The type of logger used is based on environment (_test_,_production_,_debug_)
 This information is controlled in the custom metadata **accc_Apex_Code_Configuration__mdt**.
 ![config-ex-cmdt](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/apex-code-config-example-cmdt.png)
 The example above, if you look at _test_ configuration above (outlined in red), you will see that the logging behavior is defined to use _accc_ApexLogger_ (which writes to the system-debug log); while in a production environment, _accc_NoOpLogger_, is defined (which **DOES NOT** write out any data when called).
+
+## Suggestions
+* Use **trace** to log information as it can be explicitly disabled/turned off. Why? For example, If you use _accc_ApexNoOpLogger_ in production and go to **process** an exception, the logger methods to write information are no-ops (have  *NO** functionality; i.e., do not write).
+* Tracing is used in the cross-cutting concerns methods but should generally be turned off (there is a configuration flag, labeled, _Show CC Information_. Only turn-on if you are trying to discern loading classes or just want to follow the CCC code.
+* If you want to have exceptions send out notifications, create a class that inherits from _accc_ApexExceptionHandler_ and override _notifyAppropriatePersonnel_ method (that is it; very minimal, change). And, then replace that class name in the custom metadata
+* Use the object factory, _accc_ApexObjectFactory_, to _add_ functionality. If you find you are doing this quite often, consider augmenting _initializeBase_.
+* Use _accc_ApexClassInstanceMgr_ to create instances of classes. It mediates creation and used by the object factory which allows reference by class name and user-defined reference name.
+* Use _accc_ApexCacheMgr_ to interact with Cache. As Apex applies more functionality (i.e. CacheBuilder) you will be better insulated to adapt those changes. It also keeps you away from the heavy lifting.
+* At the time of this writing there are often times I wish Apex supported better generic-programming. Should this change, the following rules apply. 
+1. Use inheritance when the behaviour does not change based on the type. For example, Stacks, i.e. collection, *DOES NOT* vary the beahvior of the push/pop based on integer, short, string, boolean, etc.
+1. Use Generics when the behaviour does change based on the type. (Because, Apex do not support generics (i.e. , MyBuilder<SomeObject>) this becomes mute statement)
+* If you find you comment out code based on an environment; re-think the problem
+* Environment information (test, production, debug) is determined in _accc_ApexEnvironment_ class; namely, **getEnvironment** will return the name of the environment (test, production, debug); while, **getRuntimeEnvironment** will return the correct run-time interface, _accc_IApexRunEnvironment_
