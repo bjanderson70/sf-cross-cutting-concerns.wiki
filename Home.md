@@ -28,12 +28,13 @@ For example, if we look at a common concern, such as **Logging**, one can see th
 
 ![logging](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/logging.png)
 
-Second, there is the use of custom metadata (run-time configuration). CCC framework uses two important aspects, **(1)** an Object Factory (_accc_ApexObjectFactory_) and **(2)** a Runtime environment (_accc_ApexBaseRuntimeEnvironment_). These two classes (which also have a defined interface) allow one to seed (via a custom metadata object) the object factory with the supported interface.
-
-In addition, you can change the run-time behavior of Logging in different run-time environments. At this time, _CCC_ supports three run-time environments:
+Second, there is the use of custom metadata (run-time configuration). CCC framework uses two important aspects, **(1)** an Object Factory (_accc_ApexObjectFactory_) and **(2)** a Runtime environment (_accc_ApexBaseRuntimeEnvironment_). These two classes (which also have a defined interface) allow one to seed (via a custom metadata object) the object factory with the supported interface. 
+You can change the run-time behavior of Logging in different run-time environments. At this time, _CCC_ supports three run-time environments:
 
 * **Debug** (i.e. Are you in a sandbox?)
 * **Test** (i.e., Are you running in a Test (**Test.isRunning**)?)
 * **Production** (neither item 1 nor 2)
 
-Some may consider this over-indulgence, however, I have found the behavior needed to change when debugging, testing or in production.
+Thus, in a production environment I may want to log to the application-log object, but in debug environment I want to log to the System Debug Log. Changing the custom metadata this can be done easily.
+
+Some may consider this over-indulgence; however, I have found the behavior needed to change when debugging, testing or in production (without code changes).
