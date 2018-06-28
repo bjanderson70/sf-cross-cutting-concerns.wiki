@@ -42,8 +42,8 @@ public boolean cacheValue(String nameOrLabel, string soqlQuery) {
 	} // end of cacheValue
 ```
 ## General Example
-This made-up example show several elements (logging, exception handling and caching). Let us make the following assumptionsL
-* We are in a production environment
+This made-up example show several elements (logging, exception handling and caching). Let us make the following assumptions:
+* Provided code used in production and sandbox environment
 * The ILogger is defined as accc_ApexObjectLogger; but in _debug_ it is accc_ApexLogger_
 * Tracing is disabled in production but enabled in _debug_
 * Caching is enabled in production but not in _debug_
@@ -51,36 +51,37 @@ This made-up example show several elements (logging, exception handling and cach
 
 Provided the code below :
 ```
-1   public Object findContact(String phoneNumber) {
+1   public Object findAccountBySpecificName(String myAccountName) {
 2       Object result = null;
-3       // make sure we have a properly formatted string; other empty string
-4       String normalizedNumber = Apexutilities.formatNumberIntoUSTelephone(phoneNumber);
-5       accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('phoneNumber=' + normalizedNumber );
+3       // make sure we have a trim, non-null string; other empty string
+4       String normalizedName = accc_ApexUtilities.normalizeString(myAccountName);
+        // note, I do not pass in the class nor method name as these values are automatically grabbed
+5       accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('myAccountName=' + myAccountName);
 6		
 7       try {
 8            accc_ApexCacheMgr mgr = new accc_ApexCacheMgr();
-9            result = mgr.cache(normalizedNumber);
+9            result = mgr.cache(normalizedName );
 10            if ( result == null ) {
-11               result = this.performContactExtract(normalizedNumber);
+11               result = this.getAccountByName(myAccountName);
 12                mgr.cache(normalizedNumber,result);
 13            }
 14       } catch (Exception excp) {
 15            // process exception
 16            accc_ApexEnvironment.getRuntimeEnvironment().exceptionHandler().process(excp);
 17       }
-18       accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('result =' + result );
+18       accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('result =' + accc_ApexUtilities.toString(result) );
 19	
 20       return result
-}
+21 }
 ```
 In a **production environment** the following is true:
 * trace statements (5 & 18) do not show up in the _accc_ApplicationLog__c_ (Note, accc_ApexObjectLogger, writes data to _accc_ApplicationLog__c_  object)
-* caching (9) will use the Org-level cache to find and line 10- may have already been found at line 9; otherwise, line 10-13 will store data via the lookup key _normalizedNumber_ value
+* caching (9) will use the Org-level cache to find information; line 10-13 may not execute as it may have already been found at line 9; otherwise, line 10-13 will store data via the lookup key _myAccountName_ value
 * exception handling (16) will log the information to accc_ApplicationLog__c
 
 In a **sandbox (debug) environment** the following is true:
 * trace statements (5 & 18) show up in the system debug log
-* caching (9-13) is **ALWAYS** use (thus, a SOQL request everytime) 
+* caching (9-13) is **ALWAYS** called because cache is disabled (thus, a SOQL request every time) 
 * exception handling (16) will log the information to system debug log
 
 This simplistic behavior can easily be change thru custom metadata updates.
