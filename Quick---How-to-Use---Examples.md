@@ -75,14 +75,16 @@ Provided the code below :
 ```
 In a **production environment** the following is true:
 * trace statements (5 & 18) do not show up in the _accc_ApplicationLog__c_ (Note, accc_ApexObjectLogger, writes data to _accc_ApplicationLog__c_  object)
-* caching (9 & 12) will use the Org-level cache to find and store based on the _normalizedNumber_ value
+* caching (9) will use the Org-level cache to find and line 10- may have already been found at line 9; otherwise, line 10-13 will store data via the lookup key _normalizedNumber_ value
 * exception handling (16) will log the information to accc_ApplicationLog__c
 
 In a **sandbox (debug) environment** the following is true:
 * trace statements (5 & 18) show up in the system debug log
-* caching (9 & 12) is **NOT** use (thus, a SOQL request everytime)
+* caching (9-13) is **ALWAYS** use (thus, a SOQL request everytime) 
 * exception handling (16) will log the information to system debug log
-  
+
+This simplistic behavior can easily be change thru custom metadata updates.
+
 ## How to Change
 The type of logger used is based on environment (_test_,_production_,_debug_) 
 
