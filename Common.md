@@ -21,3 +21,5 @@ Common class utilities/helpers and yet to be determine future items. The table b
 | **accc_ApexMessageSendResponse**| wrapper for message send/response |String obj = 'obj';<br>accc_ApexMessageSendResponse response = new accc_ApexMessageSendResponse(obj);<br>String vobj = (String)response.getResponse());<br>Exception excp= response.getException();|
 | **accc_ApexBaseMessageSender**| used for ending any message |accc_ApexMessagePayload payload = new accc_ApexMessagePayload();<br>payload.payload = new List<String> { '1', '2', '3'};|
 | **accc_VirtualCustomSettings**| a provider to custom settings | accc_VirtualCustomSettings settings = new accc_VirtualCustomSettings();<br><br>if ( settings.useCachingStrategy() ) { Object res=settings.caching('cache-key');<br> // do something...}|
+
+[Next / Examples](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Examples)
