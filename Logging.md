@@ -52,3 +52,5 @@ As mentioned above there are four behaviors defined. User can defined new behavi
 
 ## Run-time change
 The run-time behavior is changed via configuration as defined on this page [Use of Custom Metadata Type](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type). 
+
+[Next / Caching](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Caching)
