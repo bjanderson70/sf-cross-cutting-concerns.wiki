@@ -111,3 +111,5 @@ The example above, if you look at _test_ configuration above (outlined in red), 
 1. Use Generics when the behaviour does change based on the type. (Because, Apex do not support generics (i.e. , MyBuilder<SomeObject>) this becomes mute statement)
 * If you find you comment out code based on an environment; re-think the problem
 * Environment information (test, production, debug) is determined in _accc_ApexEnvironment_ class; namely, **getEnvironment** will return the name of the environment (test, production, debug); while, **getRuntimeEnvironment** will return the correct run-time interface, _accc_IApexRunEnvironment_
+
+[Next / Use of Custom Metadata Type](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type)
