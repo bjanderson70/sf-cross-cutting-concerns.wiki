@@ -63,3 +63,4 @@ If you decide just to cache and not using the caching strategy, simply do the fo
         // get the cache data -- should be 'mydata I want to cache'which means result == myExpected 
 	myExpected = mgr.cache(label);
 ```
+[Next / Factory and Runtime](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Factory-and-Runtime)
