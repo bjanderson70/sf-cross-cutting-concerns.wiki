@@ -94,4 +94,6 @@ Defines attributes of the Data Caching Model. The DAO (data cache information - 
 
 	} // end of CacheInformation
 ```
-The attributes allow to determine is the item supports caching, what fields it contains (REGex), time to live, category, and cache partition, respectively
+The attributes allow to determine is the item supports caching, what fields it contains (REGex), time to live, category, and cache partition, respectively.
+
+[Next / Common](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Common)
