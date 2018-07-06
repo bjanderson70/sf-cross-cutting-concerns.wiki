@@ -38,3 +38,5 @@ You can change the run-time behavior of Logging in different run-time environmen
 Thus, in a production environment I may want to log to the application-log object, but in debug environment I want to log to the System Debug Log. Changing the custom metadata this can be done easily.
 
 Some may consider this over-indulgence; however, I have found the behavior needed to change when debugging, testing or in production (without code changes).
+
+[Next / Scenario](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Scenario-Walkthru-(Logging))
