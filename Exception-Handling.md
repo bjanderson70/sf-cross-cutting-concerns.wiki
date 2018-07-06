@@ -79,3 +79,5 @@ Exception Policy is a demarcation of layers (Global/Top,Business, ServiceData, U
 
 ## Additional Behavior
 One of the defined steps in the default exception handler (though, not implemented) is to notify personnel,_notifyAppropriatePersonnel_. At the time of this writing this **protected virtual** method awaits a child implementation. The default concrete implementation, **accc_ApexExceptionHandler**, could be sub-classed by, i.e., **accc_ApexExceptionWithNotificationHandler**; then override the _notifyAppropriatePersonnel_ method to email/sms/?? the appropriate personnel. 
+
+[Next / Logging](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Logging)
