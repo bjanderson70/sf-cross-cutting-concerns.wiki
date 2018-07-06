@@ -22,3 +22,4 @@ In the example below, caching strategy is  turn on for the _test_ environment, t
 ![data-cache-cmdt](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/apex-data-caching-example-cmdt.png)
 Caching Strategy interface is _accc_IApexCacheStrategyInvocation_. The implementation/concrete class is **accc_ApexCacheStrategyInvocation** . Note, the Time to live in milliseconds is **-1**; which translate to indefinitely. These values can be changed as needed and are checked for correctness when loaded. This is where the _accc_IFallbackResources_ comes into focus for classes and singleton values; default milliseconds, uses _AcccCrossCuttingUtilityData__mdt_ for reference.
 
+[Next / Exception Handling](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Exception-Handling)
