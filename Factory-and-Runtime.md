@@ -97,3 +97,5 @@ Manages the cross cutting concerns via custom MDT. The Configuration is broken d
  
                :
 ```
+
+[Next / Data Model Classes](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Data-Model-Classes)
