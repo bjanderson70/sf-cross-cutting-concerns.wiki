@@ -17,6 +17,8 @@ In many object oriented languages you will find solid frameworks which support t
 **A**pex **C**ross-**C**utting **C**oncerns (_ACCC_) attempts to provide functionality that is more arduous in Apex than in other **STOOLs** (Static Object Oriented Languages). The goal was to apply [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)) principles for flexibility and reuse. Hopefully, you will find this to be true.
 
 ## How does it works?
+First, if you look to the right you will see a number of pages that will walk you thru usage ( logging, exception handling, caching, etc.). These pages are ordered to help guide you through the different elements. At the bottom of each page is a link to the next section. But, navigate as needed but be aware you can easily jump around via the side-bar to your right.
+
 Defining a set of common interfaces and custom metadata within the _CCC_ framework allows one to change/augment aspects at different levels/granularity.The best way to understand the value is with a concrete example.
 
 For example, if we look at a common concern, such as **Logging**, one can see the two values eluded to earlier. First, there is the logging interface, **ILogger**. The interface allows a myriad of logging behavior. For example, Logging supports four different functionalities
