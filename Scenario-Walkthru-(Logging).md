@@ -26,3 +26,5 @@ In the custom metadata type below (Apex Code Configurations), three environments
 If the behavior needs to be different you can change the associated concrete class in the custom metadata type. For example, in the above scenario, there could be a use case to publish and log events. This can easily be accomplished by using the logger, _accc_ApexPublishEventLogger_, which publishes log events (Log_e). Note, there is a subscriber that will catch the log event and write to the application-log object.
 
 ![Platform Event Log UML Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_evt_log.jpg)
+
+[Next / How-to-use](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Quick---How-to-Use---Examples)
