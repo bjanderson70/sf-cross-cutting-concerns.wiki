@@ -21,10 +21,10 @@ Manages the cross cutting concerns via custom MDT. The Configuration is broken d
  
        The ASSUMPTION is that the following is true:
  
-          Cache Class inherits from accc_ICache,
-          Exception Handling Class inherits from accc_IExceptionHandler,
-          Fallback Resources Class inherits from accc_IFallbackResources
-          Logging Class inherits from accc_ILogger
+          Cache Class inherits from _accc_ICache_,
+          Exception Handling Class inherits from _accc_IExceptionHandler_,
+          Fallback Resources Class inherits from _accc_IFallbackResources_
+          Logging Class inherits from _accc_ILogger_
  
       For example,
  
@@ -42,8 +42,7 @@ Manages the cross cutting concerns via custom MDT. The Configuration is broken d
 ```
 ## accc_CrossCuttingUtilityDataModel
 External representation of the data utility metadata. Providing a
- * wrapper around the internal data mapper allows one to vary the metadata w/o having to
- * change ALL dependencies. [Added layer of indirection to adjust for change]
+ * wrapper around the internal data mapper allows one to vary the metadata w/o having to change ALL dependencies. [Added layer of indirection to adjust for change]
 The DAO looks like:
 ```
 public class CrossCuttingUtilityInformation extends accc_BaseMdtDataModel.BaseDataModelInformation {
@@ -62,6 +61,9 @@ public class CrossCuttingUtilityInformation extends accc_BaseMdtDataModel.BaseDa
 ## accc_CrossCuttingConfigDataModel
 This model holds the classes (concrete). The data model defines the following DAO:
 ```
+//
+// NOTE: In the future this may change to just be a Map<String,String> as this may be too brittle
+//
 CrossCuttingConfigInformation extends accc_BaseMdtDataModel.BaseDataModelInformation {
 
         public string cacheClass;
@@ -94,6 +96,6 @@ Defines attributes of the Data Caching Model. The DAO (data cache information - 
 
 	} // end of CacheInformation
 ```
-The attributes allow to determine is the item supports caching, what fields it contains (REGex), time to live, category, and cache partition, respectively.
+The attributes above allow you to determine if caching is supported, what fields it contains (REGex), time to live, category, and cache partition, respectively.
 
 [Next / Common](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Common)
