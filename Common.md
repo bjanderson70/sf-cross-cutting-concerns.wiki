@@ -1,7 +1,7 @@
 # Common
 ![Common](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/common.png)
 
-Common class utilities/helpers and yet to be determine future items. The table below outlines their purpose and may provide sample usage.
+Common class utilities/helpers as well as yet to be determine future items. The table below outlines their purpose and may provide sample usage.
 
 | Name | Description | Usage |
 | - | - | - |
