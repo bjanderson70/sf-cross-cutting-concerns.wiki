@@ -19,7 +19,7 @@ Common class utilities/helpers as well as yet to be determine future items. The 
 | **accc_ApexApplicationException**| the framework exception |
 | **accc_ApexMessagePayload**| wrapper/holder of a message payload |<br> accc_ApexMessagePayload payload = new accc_ApexMessagePayload();<br> payload.attributes.put('Recipients', new List<String> {'test@nowhere.com'});<br>payload.attributes.put('CC', new List<String> {'testcc@nowhere.com'});<br>payload.attributes.put('BCC', new List<String> {'testbcc@nowhere.com'});<br>payload.attributes.put('Subject', 'Testing');<br>payload.attributes.put('DisplayName', 'Ms Testing');<br>payload.attributes.put('Body', 'Test Body of Email');|
 | **accc_ApexMessageSendResponse**| wrapper for message send/response |String obj = 'obj';<br>accc_ApexMessageSendResponse response = new accc_ApexMessageSendResponse(obj);<br>String vobj = (String)response.getResponse());<br>Exception excp= response.getException();|
-| **accc_ApexBaseMessageSender**| used for ending any message |accc_ApexMessagePayload payload = new accc_ApexMessagePayload();<br>payload.payload = new List<String> { '1', '2', '3'};|
+| **accc_ApexBaseMessageSender**| used for sending a message |accc_ApexMessagePayload payload = new accc_ApexMessagePayload();<br>payload.payload = new List<String> { '1', '2', '3'};|
 | **accc_VirtualCustomSettings**| a provider to custom settings | accc_VirtualCustomSettings settings = new accc_VirtualCustomSettings();<br><br>if ( settings.useCachingStrategy() ) { Object res=settings.caching('cache-key');<br> // do something...}|
 
 [Next / Examples](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Examples)
