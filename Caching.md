@@ -7,11 +7,11 @@ Caching implementation provides a finer grain of control in order to avoid _cach
 
 There are **five* salient classes.
 The above code, can work differently, because of inheritance and custom metadata types. Here is how:
-1. _accc_ApexCacheMgr_ is the runtime controller/engine/facade, that hides one from more of the granular aspects of caching
+1. _accc_ApexCacheMgr_ is the runtime controller/engine/facade, that hides one from the granular aspects of caching
 1. There is one Org-level cache handler, _accc_ApexCache_, which uses ORG level caching.
 1. _accc_ApexLocalL1Cache_ is a wrapper to a central static _Map_ for reference to common values within a transaction.
 1. _accc_ApexCachePolicyStrategy_, used to determine whether to cache the defined instance (based on SOQL and values using REGEX)
-1. _accc_ApexCacheStrategyInvocation_, is the callee. It does the heavy lifting by determining if caching is possible based on flags, SOQL or parameters. It inherits from _accc_IApexCacheStaregyInvocation__, such that the user has finer control of this behavior. 
+1. _accc_ApexCacheStrategyInvocation_, is the callee. It does the heavy lifting by determining if caching is possible based on flags, SOQL or parameters. It inherits from _accc_IApexCacheStaregyInvocation__, such that the user has finer control of this behavior, i.e., allows *you* to write/define the appropriate behavior. 
 
 ### accc_ApexCache Notes
 The default is to use Org-level and not session cache. This may change
@@ -28,13 +28,13 @@ The default is to use Org-level and not session cache. This may change
   [Cache Partition Setup](https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_cache_partition_setup.htm)
  
 ## How to use the Cache Manager, accc_ApexCacheMgr
-The Cache manager encapsulates all behavioral logic relating to cache management.
+The Cache manager encapsulates all behavioral logic related to cache management.
 The caching manager uses the run-time environment to determine the,
 + cache strategy
 + cache invocation
 + cache resources
 
-Instead of using all the different cache mechanisms, this class manages most of those aspect for you. Whether to cache or not, simply call the following:
+Instead of using all the different cache mechanisms, this class,_accc_ApexCacheMgr_, manages those aspect for you. Whether to cache or not, simply call the following:
 ```
  accc_ApexCacheMgr mgr = new accc_ApexCacheMgr() ; // default ctor, uses caching strategy
  SomeData data= new SomeData();
@@ -43,20 +43,20 @@ Instead of using all the different cache mechanisms, this class manages most of 
   	   :
   	   :
  // assuming the data 'wasCached' == true
- //
+ // now, retrieve the data from cache
  data = mgr.cache('Data','somedata');
 ```
 
-If you decide just to cache and not using the caching strategy, simply do the following:
+If you decide  not us to use the caching strategy, simply do the following:
 ```
         // define my label ( how you reference the data )
 	String label = 'myCacheLabel';
         // here is my data
 	Object result = 'mydata I want to cache';
-        // asking for the result here
+        // placeholder
         Object myExpected = null;
 	final String expected = null;
-	// do not use caching strategy -- this can be controlled in the custom metadata
+	// do not use caching strategy -- note, this can be controlled in the custom metadata
 	accc_ApexCacheMgr mgr = new accc_ApexCacheMgr(false);
 	// cache the data
 	Boolean wasCached = mgr.cache(label, result);
