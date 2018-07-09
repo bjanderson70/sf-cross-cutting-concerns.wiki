@@ -3,7 +3,7 @@
 The framework is meant to be flexible to your needs. However, the are many moving parts that include inheritance, configuration (custom-metadata), various behaviors, etc. This section is not about augmenting or enhancing; but rather, how to use it now.
 
 ## How to Log in code
-The most common ask will be logging. There are already **four** [loggers](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Logging). Which logger you use is touched in section, **How to change**. The common ( and consistent) way to log information is shown below:
+The most common ask will be logging. There are already **four** [loggers](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Logging). Which logger you use is covered in section, **How to change**. The common ( and consistent) way to log information is shown below:
 
 ```
 accc_ApexEnvironment.getRuntimeEnvironment().logger().write('Entered');
@@ -28,7 +28,7 @@ The other methods are
 The logger is defined at run-time. You can control which logger you use and in which environment (_test_,_production_,_debug_)  via the custom metadata. 
 
 ## Use of Trace
-If you browse through the code you will see me use **trace*. This allows me to see values; but only if _tracing_ is enabled. It is does not give me **ALL** data information (as found with _finest_) but provide a way to perform quick checks.
+If you browse through the code you will see me use **trace*. This allows you to see values; but only if _tracing_ is enabled. It is does not give you **ALL** data information (as found with _finest_) but provide a way to perform quick checks. Note, there is special consideration defined for _trace_ when used in the CCC Framework. Because logging a lot of information there is a flag __showCC__ that is normally turned off which shows CCC sentinels (traces CCC code *ONLY*). If you want to log the CCC information, set the check-box of __showCC__ (true).
 ```
 public boolean cacheValue(String nameOrLabel, string soqlQuery) {
 		accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('Entered nameOrLabel=' + nameOrLabel + ', soqlQuery=' + soqlQuery );
@@ -79,7 +79,7 @@ Provided the code below :
 In a **production environment** the following is true:
 * trace statements (5 & 18) do not show up in the _accc_ApplicationLog__c_ (Note, accc_ApexObjectLogger, writes data to _accc_ApplicationLog__c_  object)
 * caching (9) will use the Org-level cache to find information; line 10-13 may not execute as it may have already been found at line 9; otherwise, line 10-13 will store data via the lookup key _myAccountName_ value
-* exception handling (16) will log the information to accc_ApplicationLog__c
+* exception handling (16) will log the information to _accc_ApplicationLog__c_ should an exception occur
 
 In a **sandbox (debug) environment** the following is true:
 * trace statements (5 & 18) show up in the system debug log
@@ -100,16 +100,16 @@ This information is controlled in the custom metadata **accc_Apex_Code_Configura
 The example above, if you look at _test_ configuration above (outlined in red), you will see that the logging behavior is defined to use _accc_ApexLogger_ (which writes to the system-debug log); while in a production environment, _accc_NoOpLogger_, is defined (which **DOES NOT** write out any data when called).
 
 ## Suggestions
-* Use **trace** to log information as it can be explicitly disabled/turned off. Why? For example, If you use _accc_ApexNoOpLogger_ in production and go to **process** an exception, the logger methods to write information are no-ops (have  *NO** functionality; i.e., do not write).
+* Use **trace** to log information as it can be explicitly disabled/turned off. Why? For example, If you use _accc_ApexNoOpLogger_ in production and go to **process** an exception, the logger methods to write information are no-ops (have  *NO** functionality; i.e., do not write). *NOTE*, in the future this may change!
 * Tracing is used in the cross-cutting concerns methods but should generally be turned off (there is a configuration flag, labeled, _Show CC Information_. Only turn-on if you are trying to discern loading classes or just want to follow the CCC code.
 * If you want to have exceptions send out notifications, create a class that inherits from _accc_ApexExceptionHandler_ and override _notifyAppropriatePersonnel_ method (that is it; very minimal, change). And, then replace that class name in the custom metadata
 * Use the object factory, _accc_ApexObjectFactory_, to _add_ functionality. If you find you are doing this quite often, consider augmenting _initializeBase_.
-* Use _accc_ApexClassInstanceMgr_ to create instances of classes. It mediates creation and used by the object factory which allows reference by class name and user-defined reference name.
-* Use _accc_ApexCacheMgr_ to interact with Cache. As Apex applies more functionality (i.e. CacheBuilder) you will be better insulated to adapt those changes. It also keeps you away from the heavy lifting.
-* At the time of this writing there are often times I wish Apex supported better generic-programming. Should this change, the following rules apply. 
-1. Use inheritance when the behaviour does not change based on the type. For example, Stacks, i.e. collection, *DOES NOT* vary the beahvior of the push/pop based on integer, short, string, boolean, etc.
+* Use _accc_ApexClassInstanceMgr_ to create instances of classes. It mediates creation; and used by the object factory which allows reference by class name and user-defined reference name.
+* Use _accc_ApexCacheMgr_ to interact with Cache. As Apex applies more functionality (i.e. CacheBuilder) you will be better insulated to adapt those changes. It also keeps you away from the heavy lifting. However, your granularity will vary based on your needs.
+* At the time of this writing there are  times I wish Apex supported better generic-programming. Should this change, the following rules apply. 
+1. Use inheritance when the behaviour does not change based on the type. For example, Stacks, i.e. collection, *DOES NOT* vary the behaviour of the push/pop based on the type - integer, short, string, boolean, etc.
 1. Use Generics when the behaviour does change based on the type. (Because, Apex do not support generics (i.e. , MyBuilder<SomeObject>) this becomes mute statement)
-* If you find you comment out code based on an environment; re-think the problem
+* If you comment out code based on an environment; re-think the problem
 * Environment information (test, production, debug) is determined in _accc_ApexEnvironment_ class; namely, **getEnvironment** will return the name of the environment (test, production, debug); while, **getRuntimeEnvironment** will return the correct run-time interface, _accc_IApexRunEnvironment_
 
 [Next / Use of Custom Metadata Type](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type)
