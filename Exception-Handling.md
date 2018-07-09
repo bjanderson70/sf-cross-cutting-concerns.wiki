@@ -2,8 +2,8 @@
 ![ExceptionHandling](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/exceptionhandling.png)
 
 ## Common Scenario
-In production your code should be stable, well tested and functioning. However, sometimes is not the case. You don’t run the debugger in production but you are not certain where things are failing.
-This brings two aspects into play are (1) Exception Handling , and (2) Logging. These two aspects are common mechanisms, if handled correctly, which make debugging/triage efforts easier.
+In production your code should be stable, well tested and functioning. However, sometimes that is not the case. For instance, you don’t run the debugger in production and you are not certain where things are failing.
+This brings two aspects into play are (1) Exception Handling , and (2) Logging. These two aspects are common mechanisms, if handled correctly, which make debugging/triage, especially in production, efforts easier.
 ## Exception Handling 
 Properly wrapping challenging code in a try/catch block is the first step. However, handling an exception with an exception handler is NOT always needed. The primary goal is to simplify exception handling and management of your application and/or layer boundaries. The information below provides a high-level view.
 ### High-Level Exception Scenario
@@ -21,7 +21,7 @@ static void someFunction(String param1, Object param2)
     }
 }
 ```
-In the above scenario catching an exception without proper handling does not provide help when a problem arises. Sometimes methods/function that use a try/catch block will return a value that provides a clue; however, in non-return methods, it leaves a gap. Instead, a simple change provides the better information.
+In the above scenario catching an exception without proper handling does not provide help when a problem arises. Sometimes methods/function that use a try/catch block will return a value that provides a clue; however, in non-return (void) methods, it leaves a gap. Instead, a simple change provides the better information.
 ```java
 static void someFunction(String param1, Object param2)
 {
@@ -36,8 +36,8 @@ static void someFunction(String param1, Object param2)
 The above code illustrates the exception handler to process the exception. The processing of the exception could mean:
 * Wrap the exception, log and throw wrapped exception,
 * Replace the exception, log and throw new exception,
-* Allow the exception to propagate back up by throwing,
-* Just Log the exception and do nothing else
+* Allow the exception to propagate back up by re-throwing,
+* Just Log the exception and do not throw.
 
 In the example given above, there are additional parameters to the exception handler; however, for simplicity (common scenario), the exception is logged and handled (but can be changed).
 
@@ -47,7 +47,7 @@ The Exception Handling block normally contains two methods (1) **process** and (
 ## Using the Process Method
 The Process method has several overloads that make it easy to support various functionalities. Typically, you will use the **process** method in one of the following ways:
 
-* To execute a method that accepts the exception parameter :
+* To execute a method that accepts the exception parameter (which executes a defined behaviour) :
 ```Java
 try{
        :
@@ -67,10 +67,10 @@ try{
       accc_ApexRunEnvironmentSingleton.getInstance().exceptionHandler().process(excp,accc_ApexExceptionPolicyEnum.Data);
    }
 ```
-The exception policy is used to help the handler determine if the exception should be translated into a business friendly exception or not. The default exception policy is **TOP**.
+The exception policy is used to help the handler determine if the exception should be translated into a business friendly exception or not. The default exception policy is **TOP**. The important point to take away is that a company can define what their behaviour should be and *ALWAYS* do the right thing. This takes the guess-work on what to do with an exception as well as provide the proper (consistent) error handling through-out.
 
 ## Exception Policy
-Exception Policy is a demarcation of layers (Global/Top,Business, ServiceData, UI). Common techniques will use the demarcation to help the receiver determine how to handle the exception. For example, handling an exception in the UI/Presentation, is not a good practice to show the user the raw exception. Instead, you would want to log and replace the exception with a non-obtrusive (secure conscious) message. Whereas, handling an exception in the data layer, you may log and re-throw the same exception to the higher layer (i.e. Service). The Service may take corrective actions (i.e. use a Circuit Breaker). There are many ways to handle this; the policy (enumeration) was use to provide better context. There are currently, **five** enumerations/policies defined.
+Exception Policy is a demarcation of layers (Global/Top,Business, ServiceData, UI). Common techniques will use the demarcation to help the receiver determine how to handle the exception. For example, returning a raw exception in the UI/Presentation, is not a good practice. Instead, you would want to log and replace the exception with a non-obtrusive (secure conscious) message. Whereas, handling an exception in the data layer, you may log and re-throw the same exception to the higher layer (i.e. Service). The Service may take corrective actions (i.e. use a Circuit Breaker). There are many ways to handle this; the policy (enumeration) was use to provide better context. There are currently, **five** enumerations/policies defined.
 1. **Top** -- Global layer (i.e. Common)
 1. **UI** -- Presentation Layer
 1. **Data** -- Data Layer
