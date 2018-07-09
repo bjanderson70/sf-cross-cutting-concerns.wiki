@@ -24,15 +24,15 @@ The loggers have the ability invoke tracing. Tracing is a feature that can be en
 // The trace in the CCC code is can be turned off via ShowCC flag (see custom metadata).
 //
 private string getCachePartition(String category, String label) {
-		String partition = accc_ApexConstants.DefaultCachePartitionName_s;
-		accc_DataCachingDataModel.CacheInformation info = this.cacheInformation(category, label);
-		accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('Entered');
-		if ( info != null ) {
-			partition = info.cachePartition;
-		}
-		accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('Exited, partition=' + partition);
-		return partition;
-	} // end of getPartition
+	String partition = accc_ApexConstants.DefaultCachePartitionName_s;
+	accc_DataCachingDataModel.CacheInformation info = this.cacheInformation(category, label);
+	accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('Entered');
+	if ( info != null ) {
+		partition = info.cachePartition;
+	}
+	accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('Exited, partition=' + partition);
+	return partition;
+} // end of getPartition
 ```
 
 If you writing the system debug log you will see the stack trace as well. For example, selecting a LogLevel of _Finest_ (custom metadata[AcccCrossCuttingUtilityData__mdt](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type)), you will see the following information in the log.
