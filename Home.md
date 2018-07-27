@@ -12,16 +12,16 @@ Without some framework, or extensible tools, cross-cutting concerns are piecemea
 The value lies in being consistent, reliable, reusable and flexible; understanding one size does not fit all.
 
 ## Why do it?
-In many object oriented languages you will find solid frameworks which support these aspects. For example, Java’s _Spring_, _Hibernate_, C#’s _Spring.Net, NHibernate_, just to name a few.  However, I did not find a singular Apex framework for just cross-cutting concerns. I found some aspects but not dedicated to JUST cross-cutting concerns. Second, I consider these aspects as core/foundational; where others consider them … boring, not sexy, or not important.
+In many object oriented languages you will find solid (non-SF) frameworks which support these aspects. For example, Java’s _Spring_, _Hibernate_, C#’s _Spring.Net, Ninject, just to name a few.  However, I did not find a singular Apex framework for just cross-cutting concerns. I found some aspects but not dedicated to JUST cross-cutting concerns. Second, I consider these aspects as core/foundational; where others may consider them … boring or lesser value.
 
-**A**pex **C**ross-**C**utting **C**oncerns (_ACCC_) attempts to provide functionality that is more arduous in Apex than in other **STOOLs** (Static Object Oriented Languages). The goal was to apply [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)) principles for flexibility and reuse. Hopefully, you will find this to be true.
+**A**pex **C**ross-**C**utting **C**oncerns (_ACCC_) attempts to provide functionality that is more arduous in Apex than in other **STOOLs** (Static Object Oriented Languages). The goal was to apply [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)) principles for flexibility with the flavor of Dependency Injection [DI] and Inversion of Control (IoC). Hopefully, you will find this to be true.
 
 ## How does it works?
-First, if you look to the right you will see a number of pages that will walk you thru usage ( logging, exception handling, caching, etc.). These pages are ordered to help guide you through the different elements. At the bottom of each page is a link to the next section. But, navigate as needed but be aware you can easily jump around via the side-bar to your right.
+First, if you look to the right side you will see a number of pages that will walk you thru usage ( logging, exception handling, caching, etc.). These pages are there to help guide you through the different elements. At the bottom of each page is a link to the next section. But, navigate as needed but be aware you can easily jump around via the side-bar to your right.
 
 Defining a set of common interfaces and custom metadata within the _CCC_ framework allows one to change/augment aspects at different levels/granularity.The best way to understand the value is with a concrete example.
 
-For example, if we look at a common concern, such as **Logging**, one can see the two values eluded to earlier. First, there is the logging interface, **ILogger**. The interface allows a myriad of logging behavior. For example, Logging supports four different functionalities
+For example, if we look at a common concern, such as **Logging**, one can see the two values eluded to earlier. First, there is the logging interface, **ILogger**. This interface allows a myriad of logging behavior (sub-types). For example, Logging supports four different functionalities (sub-types):
 
 1. Logging to System.Debug (_**accc_ApexLogging**->accc_ILogger_)
 1. Logging to a custom object, Application_Log (_**accc_ApexObjectLogging** -> accc_ApexLogging_)
@@ -37,7 +37,7 @@ You can change the run-time behavior of Logging in different run-time environmen
 * **Test** (i.e., Are you running in a Test (**Test.isRunning**)?)
 * **Production** (neither item 1 nor 2)
 
-Thus, in a production environment I may want to log to the application-log object, but in debug environment I want to log to the System Debug Log. Changing the custom metadata this can be done easily.
+Thus, in a **production** environment you may want to log to the application-log object, but in **debug** environment you want to log to the System Debug Log using the **SAME** code. Changing the custom metadata this can be done easily.
 
 Some may consider this over-indulgence; however, I have found the behavior needed to change when debugging, testing or in production (without code changes).
 
