@@ -107,9 +107,12 @@ The example above, if you look at _test_ configuration above (outlined in red), 
 * Use _accc_ApexClassInstanceMgr_ to create instances of classes. It mediates creation; and used by the object factory which allows reference by class name and user-defined reference name.
 * Use _accc_ApexCacheMgr_ to interact with Cache. As Apex applies more functionality (i.e. CacheBuilder) you will be better insulated to adapt those changes. It also keeps you away from the heavy lifting. However, your granularity will vary based on your needs.
 * At the time of this writing there are  times I wish Apex supported better generic-programming. Should this change, the following rules apply. 
-1. Use inheritance when the behaviour does not change based on the type. For example, Stacks, i.e. collection, *DOES NOT* vary the behaviour of the push/pop based on the type - integer, short, string, boolean, etc.
-1. Use Generics when the behaviour does change based on the type. (Because, Apex do not support generics (i.e. , MyBuilder<SomeObject>) this becomes mute statement)
+1. Use inheritance when the behaviour does change based on the type. For example, a Financial Strategy, *DOES* vary the behaviour based on the type - Retired, Student, etc.
+1. Use Generics when the underlying behaviour does NOT change based on the type. For example, List, Set, collections, behavior (add,remove) do not change, use generics. (However, until Apex support user generics (i.e. , MyBuilder<SomeObject>) this becomes mute statement)
 * If you comment out code based on an environment; re-think the problem
 * Environment information (test, production, debug) is determined in _accc_ApexEnvironment_ class; namely, **getEnvironment** will return the name of the environment (test, production, debug); while, **getRuntimeEnvironment** will return the correct run-time interface, _accc_IApexRunEnvironment_
+* Code Coverage does not equal tested without the proper assertions and data to driven those assertions.
+* Never forget about volume, execution times and data operations -- understand your data; and most importantly, you are in a multi-tenant environment. You are not a free-range chicken!
+* Last, but not least ... I **DO NOT WRITE** perfect code. If you see improvements, please let me know!
 
 [Next / Use of Custom Metadata Type](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type)
