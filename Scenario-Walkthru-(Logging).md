@@ -33,4 +33,6 @@ If the behavior needs to be different you can change the associated concrete cla
 
 ![Platform Event Log UML Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_evt_log.jpg)
 
+If you notice, the new logger inherited from _accc_ApexLogger_. You should do this for **ALL** loggers. There are two reasons. First, if the child fails to write, default to the parent (i.e. _super_). Second, reuse the parent as it has already been tested and all you have to override is the _write_ methods. Which will make testing a lot simpler!
+
 [Next / How-to-use](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Quick---How-to-Use---Examples)
