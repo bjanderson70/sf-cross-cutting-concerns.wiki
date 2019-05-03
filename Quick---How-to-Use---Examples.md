@@ -10,6 +10,8 @@ accc_ApexEnvironment.getRuntimeEnvironment().logger().write('Entered');
 // however, prefer to use (see **Suggestions** section below)
 accc_ApexEnvironment.getRuntimeEnvironment().logger().trace('Entered');
 ```
+Note,syntactic sugar,  **accc_ApexEnvironment.getRuntimeEnvironment().logger().write(...)** == **accc_ApexUtilities.log(...)**.
+
 The method,_write_, shown in the example above, uses the default LogLevel (**DEBUG**). The LogLevel defines the amount of additional information written out.  The write behaviour can vary based on it's underlying concrete class and which environment (test,debug,production). The important fact is ... **it does not change nor need to be commented out based on environment!!**
 
 The other methods are
