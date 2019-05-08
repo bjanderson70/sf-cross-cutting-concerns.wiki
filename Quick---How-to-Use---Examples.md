@@ -67,7 +67,7 @@ Provided the code below :
 9            result = mgr.cache(normalizedName );
 10            if ( result == null ) {
 11               result = this.getAccountByName(myAccountName);
-12                mgr.cache(normalizedNumber,result);
+12                mgr.cache(normalizedName,result);
 13            }
 14       } catch (Exception excp) {
 15            // process exception
