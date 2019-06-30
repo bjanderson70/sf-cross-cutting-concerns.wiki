@@ -4,7 +4,7 @@
 ### Version 0.9.6.1
 
 ## What is it?
-The cross-cutting concerns/aspects consist of security,caching, exception handling, logging, etc. These aspects transcend into other concerns (i.e., layers). In a simple layered architecture you have three common layers: Presentation, Business and Data. The cross-cutting concerns are applicable throughout the architecture layers and it affects the entire application. For example, logging, exception handling and caching are the concerns which are needed in almost every module of an application, hence they are cross-cutting concerns.
+The cross-cutting concerns/aspects consist of security, exception handling, logging, etc. These aspects transcend into other concerns (i.e., layers). In a simple layered architecture you have three common layers: Presentation, Business and Data. The cross-cutting concerns are applicable throughout the architecture layers and it affects the entire application. For example, logging, exception handling are the concerns which are needed in almost every module of an application, hence they are cross-cutting concerns.
 
 ## What is the value?
 Without some framework, or extensible tools, cross-cutting concerns are piecemeal, forgotten, or a hodgepodge of incongruous parts.Development often forgets these aspects because it is boring or just an after-thought. When you do need these aspects you patch only a portion or where there is a problem; but not consistently through-out. The foundations become tenuous and left neglected.
@@ -17,9 +17,9 @@ In many object oriented languages you will find solid (non-SF) frameworks which 
 **A**pex **C**ross-**C**utting **C**oncerns (_ACCC_) attempts to provide functionality that is more arduous in Apex than in other **STOOLs** (Static Object Oriented Languages). The goal was to apply [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)) principles for flexibility with the flavor of Dependency Injection [DI] and Inversion of Control (IoC). Hopefully, you will find this to be true.
 
 ## How does it works?
-First, if you look to the right side you will see a number of pages that will walk you thru usage ( logging, exception handling, caching, etc.). These pages are there to help guide you through the different elements. At the bottom of each page is a link to the next section. But, navigate as needed but be aware you can easily jump around via the side-bar to your right.
+First, if you look to the right side you will see a number of pages that will walk you thru usage ( logging, exception handling, etc.). These pages are there to help guide you through the different elements. At the bottom of each page is a link to the next section. But, navigate as needed but be aware you can easily jump around via the side-bar to your right.
 
-Defining a set of common interfaces and custom metadata within the _CCC_ framework allows one to change/augment aspects at different levels/granularity.The best way to understand the value is with a concrete example.
+Defining a set of common interfaces and custom metadata within the _ACCC_ framework allows one to change/augment aspects at different levels/granularity.The best way to understand the value is with a concrete example.
 
 For example, if we look at a common concern, such as **Logging**, one can see the two values eluded to earlier. First, there is the logging interface, **ILogger**. This interface allows a myriad of logging behavior (sub-types). For example, Logging supports four different functionalities (sub-types):
 
