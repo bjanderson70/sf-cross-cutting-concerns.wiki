@@ -1,5 +1,7 @@
 ## High-Level Flow of the Runtime Environment (Logging)
 
+![High-Level Static Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/log_classes.png)
+
 The framework relies on interfaces and custom metadata type to control behavior. In this scenario, the developer is asked to log/write information in their function/method as follows:
 
 * In the test environment write to the Debug Log. 
@@ -29,10 +31,8 @@ In the custom metadata type below (Apex Code Configurations), three environments
 
 If the behavior needs to be different you can change the associated concrete class in the custom metadata type. For example, in the above scenario, there could be a use case to publish and log events. This can easily be accomplished by using the logger, _accc_ApexPublishEventLogger_, which publishes log events (accc_Log_e). Note, there is currently a subscriber that will catch the log event and write to the application-log object.
 
+![Platform Event Log UML Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/log_classes.png)
 
-
-![Platform Event Log UML Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_evt_log.jpg)
-
-If you notice, the new logger inherited from _accc_ApexLogger_. You should do this for **ALL** loggers. There are two reasons. First, if the child fails to write, default to the parent (i.e. _super_). Second, reuse the parent as it has already been tested and all you have to override is the _write_ methods. Which will make testing a lot simpler!
+If you notice, the _accc_ApexPublishEventLogger_ logger inherited from _accc_ApexLogger_. You should do this for most loggers. There are two reasons. First, if the child fails to write, default to the parent (i.e. _super_). Second, reuse the parent as it has already been tested and all you have to override is the _write_ methods. Which will make testing a lot simpler!
 
 [Next / How-to-use](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Quick---How-to-Use---Examples)
