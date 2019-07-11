@@ -1,7 +1,7 @@
 # Logging
 ![Logging](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/logging.png)
 
-First, all loggers inherent from the logging interface, **ILogger**. There are currently _five_ Logging behaviors (note, the Big Object has been recently added and not in the diagram above):
+First, all loggers inherent from the logging interface, **ILogger**. There are currently _five_ Logging behaviors (note, the Big Object has been recently added):
 
 1. Logging to System.Debug (_**accc_ApexLogging**->accc_ILogger_)
 1. Logging to a custom object, Application_Log (_**accc_ApexObjectLogging** -> accc_ApexLogging_)
@@ -12,7 +12,7 @@ First, all loggers inherent from the logging interface, **ILogger**. There are c
 Which logger used depends upon the configuration; defined in the custom metadata,
 [accc_Apex_Code_Configuration__mdt](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type). 
 
-In addition, you can change the run-time behavior of Logging. At this time, _CCC_ supports three run-time environments:
+In addition, you can change the run-time behavior of Logging. At this time, _ACCC_ supports three run-time environments:
 
 * **Debug** (i.e. Are you in a sandbox?)
 * **Test** (i.e., Are you running in a Test (**Test.isRunning**)?)
@@ -42,14 +42,14 @@ The above granularity applies to the following LogLevel: _INTERNAL_, _ERROR_ and
 
 The granularity of information per LogLevel is a follows:
 
-1. **INTERNAL**, **ERROR** and **FINEST** : contains LogLevel, Class Name, Method Name, Line Number, User-Messsage, Start Time, Start Time (Long), Stack trace
+1. **INTERNAL**, **ERROR** and **FINEST** : contains LogLevel, Class Name, Method Name, Line Number, User-Message, Start Time, Start Time (Long), Stack trace
 1. **FINER** : contains LogLevel, Class Name, Method Name, Line Number, User-Messsage,Stack trace
 1. **FINE** : contains LogLevel, Class Name, Method Name, Line Number, User-Messsage
 1. **DEBUG** : contains LogLevel, Class Name, Method Name, User-Messsage
 1. None of the above : contains LogLevel, User-Messsage
 
 ## Behavior change
-As mentioned above there are four behaviors defined. User can defined new behaviors via inheritance. If there is a need to add new behavior, follow the other implementations such as **accc_ApexPublishEventLogger** or **accc_ApexObjectLogging**.
+As mentioned above there are five behaviors defined. User can defined new behaviors via inheritance. If there is a need to add new behavior, follow the other implementations such as **accc_ApexPublishEventLogger** or **accc_ApexObjectLogging**.
 
 ## Run-time change
 The run-time behavior is changed via configuration as defined on this page [Use of Custom Metadata Type](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type). 
