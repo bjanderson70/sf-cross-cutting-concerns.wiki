@@ -1,12 +1,13 @@
 # Logging
 ![Logging](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/logging.png)
 
-First, all loggers inherent from the logging interface, **ILogger**. There are currently _four_ Logging behaviours
+First, all loggers inherent from the logging interface, **ILogger**. There are currently _five_ Logging behaviors (note, the Big Object has been recently added and not in the diagram above):
 
 1. Logging to System.Debug (_**accc_ApexLogging**->accc_ILogger_)
 1. Logging to a custom object, Application_Log (_**accc_ApexObjectLogging** -> accc_ApexLogging_)
 1. Logging via Platform Events (_**accc_ApexPublishEventLogger**->accc_ApexLogging_)
 1. Turning off Logging (_**accc_ApexNoOpLogger**->accc_ApexLogging_)
+1. Logging to a Big Object,  (_**accc_ApexBigObjectLogger**-> accc_ApexObjectLogging_)
 
 Which logger used depends upon the configuration; defined in the custom metadata,
 [accc_Apex_Code_Configuration__mdt](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type). 
