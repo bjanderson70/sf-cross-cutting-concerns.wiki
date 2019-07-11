@@ -27,7 +27,7 @@ For example, if we look at a common concern, such as **Logging**, one can see th
 1. Logging to a custom object, Application_Log (_**accc_ApexObjectLogging** -> accc_ApexLogging_)
 1. Logging via Platform Events (_**accc_ApexPublishEventLogger**->accc_ApexLogging_)
 1. Turning off Logging (_**accc_ApexNoOpLogger**->accc_ApexLogging_)
-1. Logging to a Big object, (_**accc_ApexBigObjectLogging** -> accc_ApexObjectLogging_) [not in diagram, yet]
+1. Logging to a Big object, (_**accc_ApexBigObjectLogging** -> accc_ApexObjectLogging_)
 
 ![logging](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/logging.png)
 
