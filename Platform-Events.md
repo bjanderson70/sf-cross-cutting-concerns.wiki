@@ -126,4 +126,8 @@ information contains the following fields:
 | Success Handler | Success_Handler__c | String                           | The success handler will be called if no errors or exceptions that occur in the consumer or the publisher                                                              |
 | Store Handler | Store_Handler__c | String                           | The store handler will be called to store event(s) from the consumer or the publisher                                                              |
 
+### Platform Events Document
+Further documentation can be found in [platform events document](https://github.com/bjanderson70/sf-platform-events/blob/master/PE-Framework.pdf)
+
+
 [Next / Runtime Environment](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/ACCC-Runtime-(Simple-View))
