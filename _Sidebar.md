@@ -9,6 +9,7 @@
 * [Data Model Classes](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Data-Model-Classes)
 * [Common](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Common)
 * [Examples](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Examples)
+* [Platform Events](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Platform-Events)
 * [Platform Events Document](https://github.com/bjanderson70/sf-platform-events/blob/master/PE-Framework.pdf)
 * [Runtime Environment](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/ACCC-Runtime-(Simple-View))
 ***
