@@ -10,11 +10,11 @@ Note: Use of Big Object for platform event repo -- controlled via custom metadat
 
 Static Class Diagram
 --------------------
-![Platform Event Static Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_event_complete.png)
+![Platform Event Static Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/merge-pe/imgs/platform_event_complete.png)
 
 Salient Components
 ------------------
-![Platform Event Static Classes](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_event_process.png)
+![Platform Event Static Classes](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/merge-pe/imgs/platform_event_process.png)
 
 _Figure 1 Static Class Diagram_
 
@@ -39,6 +39,8 @@ Platform Event Model
 The Platform Event Model, *accc_IPlatformEventModel*, defines the behavior for
 processing platform events for publish or consumption.
 
+![Sequence Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/merge-pe/imgs/platform_event_sequence.png)
+
 _Figure 2 Platform Event Model_
 
 Code Snippet / Example
@@ -56,8 +58,6 @@ Steps 1 – 6 are described as follows (Step 1, is optional),
 | 4 | **accc_IPlatformEventModel** model = builder.build(publisher);                         | From step 3, we can build the model. The model holds the four handlers, the event handler (publisher) and attributes that control the behavior.                                                                                                                                                                                                                                    |
 | 5 | **List\<pe_test__e\>** pe=new List\<pe_test__e\> {new pe_test__e ()};                 | Create the collection of events to publish                                                                                                                                                                                                                                                                                                                                         |
 | 6 | **model.process(pe)**);                                                               | Publish the event, returning true, if successful; otherwise false.                                                                                                                                                                                                                                                                                                                 |
-|   |                                                                                       |                                                                                                                                                                                                                                                                                                                                                                                    |
-|   |                                                                                       |                                                                                                                                                                                                                                                                                                                                                                                    |
 
 
 Steps 1 – 5 are described for consuming an event (within a Trigger Handler) are as follows (Step 1, is optional),
@@ -69,9 +69,12 @@ Steps 1 – 5 are described for consuming an event (within a Trigger Handler) ar
 | 3 | **accc_IEventHandler** consumer = builder.buildConsumer();                           | From step 2, the builder knows if there are any special handlers (other than the default) defined in the custom metadata. Consumer follow the process log, check, alert and consume.                                                                                                                                                                                              |
 | 4 | **accc_IPlatformEventModel** model = builder.build(consumer);                         | From step 3, we can build the model. The model holds the four handlers, the event handler (consumer) and attributes that control the behavior.                                                                                                                                                                                                                                    |
 | 5 | **model.process(pe)**);                                                               | Consume the event, returning true, if successful; otherwise false.                                                                                                                                                                                                                                                                                                                 |
-|   |                                                                                       |                                                                                                                                                                                                                                                                                                                                                                                    |
-|   |                                                                                       |                                                                                                                                                                                                                                                                                                                                                                                    |
 
+The important take away in the above two examples are:
+* The behavior of consumer or publisher, to the developer, is the same (consistent)
+* Important details (control and behavior) are managed by the framework
+* Even though salient details are abstracted away, the developer can still utilize Platform Event Attributes to vary the behavior
+* The surface area allows for easier and consistent usage avoiding common mistakes (i.e. Bulking, Event Batch Size, Logging, Exception Handling, etc.)
 
 Custom Metadata
 ===============
@@ -85,9 +88,6 @@ environments.
 2.  **[PROD]** *Not a sandbox and not a Test procedure*
 
 3.  **[TEST]** *i.e. Test.IsRunning*
-
-Appendix: Publish Sequence Diagram
-==================================
 
 Platform Attributes
 ===================
