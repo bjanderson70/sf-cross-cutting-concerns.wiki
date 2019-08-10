@@ -10,10 +10,11 @@ Note: Use of Big Object for platform event repo -- controlled via custom metadat
 
 Static Class Diagram
 --------------------
-![Platform Event Static Classes](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_event_process.png)
+![Platform Event Static Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_event_complete.png)
 
 Salient Components
 ------------------
+![Platform Event Static Classes](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_event_process.png)
 
 The Platform Event Wrapper provides six basic components:
 
@@ -104,11 +105,10 @@ attributes and purpose. The names are defined in the class,
 | ADD_INSTRUMENTATION_s | Boolean, default is true                                         | Gather instrumentation (start-time, end-time). The information is passed along to the log handler                                                                                                                                                              |
 |  EVENT_STORING_s            |  Boolean, default is true                      |   Store event into Big Object                                                                                                                                                                                                                                                             |
 |                       |                                                                  |                                                                                                                                                                                                                                                                |
+Figure 4 Default Attributes
 
 Users can change the behavior with the use of a Map\<String,Object\>. In fact,
 the defaults are defined below.
-
-Figure 4 Default Attributes
 
 Custom Metadata
 ===============
@@ -130,6 +130,8 @@ information contains the following fields:
 | Success Handler | Success_Handler__c | String                           | The success handler will be called if no errors or exceptions that occur in the consumer or the publisher                                                              |
 | Store Handler | Store_Handler__c | String                           | The store handler will be called to store event(s) from the consumer or the publisher                                                              |
 
+* **Event Batch Size** Will be added in due time. This will allow one to set the default event processing batch size. Note, if you know you will have **Large** data volume consider increasing the event batch size as well as the retry count such that the retry-count times the event processing batch size is greater or equal to 2000. 2000 is the maximum number of events a consumer will receive.
+ 
 ### Platform Events Document
 Further documentation can be found in [platform events document](https://github.com/bjanderson70/sf-platform-events/blob/master/PE-Framework.pdf)
 
