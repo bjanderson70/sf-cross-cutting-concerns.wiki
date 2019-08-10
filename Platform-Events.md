@@ -8,6 +8,10 @@ functions before we walk through a code-snippet.
 
 Note: Use of Big Object for platform event repo -- controlled via custom metadata
 
+Static Class Diagram
+--------------------
+![Platform Event Static Classes](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_event_process.png)
+
 Salient Components
 ------------------
 
