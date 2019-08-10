@@ -132,8 +132,12 @@ information contains the following fields:
 | Success Handler | Success_Handler__c | String                           | The success handler will be called if no errors or exceptions that occur in the consumer or the publisher                                                              |
 | Store Handler | Store_Handler__c | String                           | The store handler will be called to store event(s) from the consumer or the publisher                                                              |
 
+Notes
+=====
+
 * **Event Batch Size** Will be added to the custom metadata in due time. This will allow one to set the default event processing batch size. Note, if you know you will have **Large** data volume consider increasing the event batch size as well as the retry count such that the retry-count times the event processing (RETRY_COUNT * EVENT_BATCH_SIZE >= 2000) batch size is greater or equal to 2000. 2000 is the maximum number of events a consumer will receive.
 * Retry Count is at **MOST** 10. The Retry Count is incremented each time a trigger throws an *EventBus.RetryException*. As a result more events **may** be included in the incoming collection. Do **NOT** assume the collection count is static.
+* If you can possibly accept the postponing of work, i.e. asynchronous, consider the using the class _accc_SyncAsyncWriter_ as it will ensure the IO (Write) will occur in the current transaction; if not, it will **Queue** the write (Upsert). _Note, you can force the class to **Only** perform the write in the current transaction_. But, if you do force it, and it determines it **cannot** successfully execute the request, it will throw an exception!
  
 ### Platform Events Document
 Further documentation can be found in [platform events document](https://github.com/bjanderson70/sf-platform-events/blob/master/PE-Framework.pdf)
