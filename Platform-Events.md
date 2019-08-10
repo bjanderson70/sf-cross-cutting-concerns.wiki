@@ -16,6 +16,10 @@ Salient Components
 ------------------
 ![Platform Event Static Classes](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_event_process.png)
 
+_Figure 1 Static Class Diagram_
+
+The static class diagram above brings this into more clarity and will help to understand the relationships.
+
 The Platform Event Wrapper provides six basic components:
 
 | Component                   | Function                                                                                                                       |
@@ -27,9 +31,7 @@ The Platform Event Wrapper provides six basic components:
 | accc_PlatformEventAttrs      | Attributes used to manage logging (high-volume or standard), alerts, retries, validations, etc. of the publish/consume process |
 | accc_PlatformEvtMdtDataModel | Provides a wrapper around the custom-metadata (DAO, Data Access Object), *accc_Platform_Event_Binding__mdt*                     |
 
-A static class diagram brings this into more clarity.
 
-Figure 1 Static Class Diagram
 
 Platform Event Model
 --------------------
@@ -37,7 +39,7 @@ Platform Event Model
 The Platform Event Model, *accc_IPlatformEventModel*, defines the behavior for
 processing platform events for publish or consumption.
 
-Figure 2 Platform Event Model
+_Figure 2 Platform Event Model_
 
 Code Snippet / Example
 ----------------------
