@@ -27,7 +27,7 @@ For example, adjust the field, _Event_Json__c_:
 
 ## Custom Object
 
-The Custom Object for logging is _AcccApplicationLog__c_. This logger is used by the **accc_ApexObjectLogger**. The fields which a consume needs to adjust per profile are shown below.
+The Custom Object for logging is _AcccApplicationLog__c_. This logger is used by the **accc_ApexObjectLogger**. The fields which a consume needs to adjust per profile are shown below. For example, some fields, _Exception__c,IntegrationPayload__c,StackTrace__c,Statistics__c,Message__c_, can expose details pertinent to the consumer which you may wish to control visibility. By default, there is NO visibility.
 
 Fields to adjust the FLS:
 
