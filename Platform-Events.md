@@ -48,7 +48,7 @@ Code Snippet / Example
 
 This code snippet, publishes an event, *pe_test__e*.
 
-Steps 1 – 6 are described as follows (Step 1, is optional),
+**Steps 1 – 6** are described as follows (Step 1, is optional),
 
 |   | Code                                                                                  | Comment                                                                                                                                                                                                                                                                                                                                                                            |
 |---|---------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -60,7 +60,7 @@ Steps 1 – 6 are described as follows (Step 1, is optional),
 | 6 | **model.process(pe)**);                                                               | Publish the event, returning true, if successful; otherwise false.                                                                                                                                                                                                                                                                                                                 |
 
 
-Steps 1 – 5 are described for consuming an event (within a Trigger Handler) are as follows (Step 1, is optional),
+**Steps 1 – 5** are described for consuming an event (within a Trigger Handler) are as follows (Step 1, is optional),
 
 |   | Code                                                                                  | Comment                                                                                                                                                                                                                                                                                                                                                                            |
 |---|---------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -139,7 +139,12 @@ Notes
 * Retry Count is at **MOST** 10. The Retry Count is incremented each time a trigger throws an *EventBus.RetryException*. As a result more events **may** be included in the incoming collection. Do **NOT** assume the collection count is static.
 * If you can possibly accept the postponing of work, i.e. asynchronous, consider the using the class _accc_SyncAsyncWriter_ as it will ensure the IO (Write) will occur in the current transaction; if not, it will **Queue** the write (Upsert). _Note, you can force the class to **Only** perform the write in the current transaction_. But, if you do force it, and it determines it **cannot** successfully execute the request, it will throw an exception!
  
-### Platform Events Document
+# Writing to Big Object
+In order for a define Platform Event to write to the Big Object (**accc_Org_Events__b**), there first **has to be an entry in the ACCC Platform Event Binding** metadata. Once that is done, and you use the default attributes ( which stores and serializes) you should see the results in the Big Object. The example below shows how the _ACCC_Log_Entry__e_ entry will cause a write to the Big Object.
+
+![PE to Big Object](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/merge-pe/imgs/accc_pe_to_bo.png)
+
+# Platform Events Document
 Further documentation can be found in [platform events document](https://github.com/bjanderson70/sf-platform-events/blob/master/PE-Framework.pdf)
 
 
