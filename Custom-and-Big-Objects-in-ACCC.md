@@ -25,4 +25,13 @@ For example, adjust the field, _Event_Json__c_:
 
 ![event](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/merge-pe/imgs/accc_bo_fls.png)
 
+## Custom Object
+
+The Custom Object for logging is _AcccApplicationLog__c_. This logger is used by the **accc_ApexObjectLogger**. The fields which a consume needs to adjust per profile are shown below.
+
+Fields to adjust the FLS:
+
+![Custom Object Fields](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/merge-pe/imgs/accc_co_log.png)
+
 [Return Home](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki)
+
