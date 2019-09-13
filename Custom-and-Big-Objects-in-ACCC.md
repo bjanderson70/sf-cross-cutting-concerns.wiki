@@ -5,7 +5,7 @@ The framework uses two objects.
 
 When these two objects get installed, the Field Level Security (FLS) is **NOT** set on some fields. Part of the reason for this was by design. Why? Every one has different needs and I cannot presume to know the different flavors. As such, each consumer will need to adjust the FLS of each field per object.
 
-##Big Object Fields
+## Big Object Fields
 
 The main field in **accc_Org_Events__b** is _Event_Json__c_. Consumers will need to adjust the visibility of this field per profile.
 
