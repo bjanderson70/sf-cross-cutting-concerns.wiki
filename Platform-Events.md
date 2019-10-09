@@ -138,6 +138,13 @@ Notes
 * **Event Batch Size** Will be added to the custom metadata in due time. This will allow one to set the default event processing batch size. Note, if you know you will have **Large** data volume consider increasing the event batch size as well as the retry count such that the retry-count times the event processing (RETRY_COUNT * EVENT_BATCH_SIZE >= 2000) batch size is greater or equal to 2000. 2000 is the maximum number of events a consumer will receive.
 * Retry Count is at **MOST** 10. The Retry Count is incremented each time a trigger throws an *EventBus.RetryException*. As a result more events **may** be included in the incoming collection. Do **NOT** assume the collection count is static.
 * If you can possibly accept the postponing of work, i.e. asynchronous, consider the using the class _accc_SyncAsyncWriter_ as it will ensure the IO (Write) will occur in the current transaction; if not, it will **Queue** the write (Upsert). _Note, you can force the class to **Only** perform the write in the current transaction_. But, if you do force it, and it determines it **cannot** successfully execute the request, it will throw an exception!
+
+# How does can ACCC control Platform Events
+ACCC allows the user to set the attribute (EVENT_PROCESSING_BATCH_SIZE_s) to a batch size ( not exceeding 2000) for processing a collection. If the incoming collection within the called trigger ( see pe_test__c trigger sample) is greater than the user's batch size, the system uses setResumeCheckpoint() and Not EventBus.RetryableException. It will simply
+slice the collection into user specified batch size, process the records and exit the trigger. Subsequent calls will be invoked with the incoming collection starting at the LAST REPLAY ID processed successfully ( assuming user did NOT cause an exception). Why use setResumeCheckpoint()?
+* Any DML is **NOT** rolled back like EventBus.RetryableException
+* We **slice** the data into the Batch chunk specified by the invoker (controlled via attributes)
+* When the trigger fires AGAIN, **only** the event messages after the one with the specified replay ID are resent
  
 # Writing to Big Object
 In order for a define Platform Event to write to the Big Object (**accc_Org_Events__b**), there first **has to be an entry in the ACCC Platform Event Binding** metadata. Once that is done, and you use the default attributes ( which stores and serializes) you should see the results in the Big Object. The example below shows how the _ACCC_Log_Entry__e_ entry will cause a write to the Big Object.
