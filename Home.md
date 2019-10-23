@@ -1,7 +1,7 @@
 ![logo](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/logo.png)
 # Welcome to the sf-cross-cutting-concerns wiki!
 
-### Version 1.0.0.1
+### Version 1.0.1.1
 
 ## What is it?
 The cross-cutting concerns/aspects consist of security, exception handling, logging, etc. These aspects transcend into other concerns (i.e., layers). In a simple layered architecture you have three common layers: Presentation, Business and Data. The cross-cutting concerns are applicable throughout the architecture layers and it affects the entire application. For example, logging, exception handling are the concerns which are needed in almost every module of an application, hence they are cross-cutting concerns.
