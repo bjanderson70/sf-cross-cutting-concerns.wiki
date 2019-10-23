@@ -1,1 +1,1 @@
-**[Apex Crossing Cutting Concerns](https://github.com/bjanderson70/sf-logging-only-edx/wiki)**       **version 1.0.0.1**
+**[Apex Crossing Cutting Concerns](https://github.com/bjanderson70/sf-logging-only-edx/wiki)**       **version 1.0.1.1**
