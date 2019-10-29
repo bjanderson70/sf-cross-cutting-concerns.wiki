@@ -11,6 +11,7 @@
 * [Examples](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Examples)
 * [Platform Events](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Platform-Events)
 * [Platform Events Document](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/merge-th/PE-Framework.pdf)
+* [Processing via Triggers](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/merge-th/Trigger%20Processing.pdf)
 * [Runtime Environment](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/ACCC-Runtime-(Simple-View))
 * [Custom & Big Objects](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-and-Big-Objects-in-ACCC)
 ***
