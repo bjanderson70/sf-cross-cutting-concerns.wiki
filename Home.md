@@ -4,7 +4,7 @@
 ### Version 1.0.1.1
 
 ## What is it?
-The cross-cutting concerns/aspects consist of security, exception handling, logging, etc. These aspects transcend into other concerns (i.e., layers). In a simple layered architecture you have three common layers: Presentation, Business and Data. The cross-cutting concerns are applicable throughout the architecture layers and it affects the entire application. For example, logging, exception handling are the concerns which are needed in almost every module of an application, hence they are cross-cutting concerns.
+The cross-cutting concerns/aspects consist of security, exception handling, logging, etc. These aspects transcend into other concerns (i.e., layers). In a simple layered architecture you have three common layers: Presentation, Business and Data. The cross-cutting concerns are applicable throughout the architecture layers and it affects the entire application. For example, logging, exception handling are the concerns which are needed in almost every module of an application, hence they are cross-cutting concerns. It should also be noted that Platform Events were include in these cross cuttings concerns as there transcends the layers as well. This may be a bit of a stretch for the pure at heart.
 
 ## What is the value?
 Without some framework, or extensible tools, cross-cutting concerns are piecemeal, forgotten, or a hodgepodge of incongruous parts.Development often forgets these aspects because it is boring or just an after-thought. When you do need these aspects you patch only a portion or where there is a problem; but not consistently through-out. The foundations become tenuous and left neglected.
