@@ -10,11 +10,11 @@ Note: Use of Big Object for platform event repo -- controlled via custom metadat
 
 Static Class Diagram
 --------------------
-![Platform Event Static Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/merge-pe/imgs/platform_event_complete.png)
+![Platform Event Static Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_event_complete.png)
 
 Salient Components
 ------------------
-![Platform Event Static Classes](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/merge-pe/imgs/platform_event_process.png)
+![Platform Event Static Classes](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_event_process.png)
 
 _Figure 1 Static Class Diagram_
 
@@ -39,7 +39,7 @@ Platform Event Model
 The Platform Event Model, *accc_IPlatformEventModel*, defines the behavior for
 processing platform events for publish or consumption.
 
-![Sequence Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/merge-pe/imgs/platform_event_sequence.png)
+![Sequence Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_event_sequence.png)
 
 _Figure 2 Platform Event Model_
 
@@ -53,7 +53,7 @@ This code snippet, publishes an event, *pe_test__e*.
 |   | Code                                                                                  | Comment                                                                                                                                                                                                                                                                                                                                                                            |
 |---|---------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 1 | **accc_PlatformEventAttrs** attributes = new accc_PlatformEventAttrs();                 | Create the default attributes (optional). See Platform Attributes                                                                                                                                                                                                                                                                                                                  |
-| 2 | **accc_PlatformEvtBuilder** builder = new accc_PlatformEvtBuilder(‘pe_test__e','test'); | Create a platform event builder. The event name, ‘*pe_test__e’,* along with the environment, ‘test’, is looked up in the custom metadata. The custom metadata may contain, five handlers. Handlers are classes that perform the following: (1) Log instrumentation information (2) Error information, that may occur (3) Log Success (4) Alert of steps being performed. (5) Store event |
+| 2 | **accc_PlatformEvtBuilder** builder = new accc_PlatformEvtBuilder(‘_pe_test__e_','test'); | Create a platform event builder. The event name, ‘*pe_test__e’,* along with the environment, ‘test’, is looked up in the custom metadata. The custom metadata may contain, five handlers. Handlers are classes that perform the following: (1) Log instrumentation information (2) Error information, that may occur (3) Log Success (4) Alert of steps being performed. (5) Store event |
 | 3 | **accc_IEventHandler** publisher = builder.buildPublisher();                           | From step 2, the builder knows if there are any special handlers (other than the default) defined in the custom metadata. Publisher follow the process log, check, alert and publish.                                                                                                                                                                                              |
 | 4 | **accc_IPlatformEventModel** model = builder.build(publisher,attributes);             | From step 3, we can build the model. The model holds the four handlers, the event handler (publisher) and attributes that control the behavior.                                                                                                                                                                                                                                    |
 | 5 | **List\<pe_test__e\>** pe=new List\<pe_test__e\> {new pe_test__e ()};                 | Create the collection of events to publish                                                                                                                                                                                                                                                                                                                                         |
@@ -128,7 +128,7 @@ information contains the following fields:
 | Error Handler   | Error_Handler__c   | String                           | The error handler will be called at various steps of errors/exception that occur in the consumer or the publisher                                                      |
 | High Volume     | High_Volume__c     | Boolean                          | Is this a high-volume? If true, then it is common to save the incoming event in JSON and passed to the log handler                                                     |
 | Log Handler     | Log_Handler__c     | String                           | The log handler will be called in the consumer or the publisher with instrumentation data                                                                              |
-| Pulisher        | Pulisher__c        | String                           | The publisher to invoke. The default publisher, accc_DefaultPEPublisher, provides a consistent process for publishing. There are hooks to override behavior, if needed. |
+| Pulisher        | Pulisher__c        | String                           | The publisher to invoke. The default publisher, _accc_DefaultPEPublisher_, provides a consistent process for publishing. There are hooks to override behavior, if needed. |
 | Success Handler | Success_Handler__c | String                           | The success handler will be called if no errors or exceptions that occur in the consumer or the publisher                                                              |
 | Store Handler | Store_Handler__c | String                           | The store handler will be called to store event(s) from the consumer or the publisher                                                              |
 
@@ -140,8 +140,7 @@ Notes
 * If you can possibly accept the postponing of work, i.e. asynchronous, consider the using the class _accc_SyncAsyncWriter_ as it will ensure the IO (Write) will occur in the current transaction; if not, it will **Queue** the write (Upsert). _Note, you can force the class to **Only** perform the write in the current transaction_. But, if you do force it, and it determines it **cannot** successfully execute the request, it will throw an exception!
 
 # How does can ACCC control Platform Events
-ACCC allows the user to set the attribute (EVENT_PROCESSING_BATCH_SIZE_s) to a batch size ( not exceeding 2000) for processing a collection. If the incoming collection within the called trigger ( see pe_test__c trigger sample) is greater than the user's batch size, the system uses setResumeCheckpoint() and Not EventBus.RetryableException. It will simply
-slice the collection into user specified batch size, process the records and exit the trigger. Subsequent calls will be invoked with the incoming collection starting at the LAST REPLAY ID processed successfully ( assuming user did NOT cause an exception). Why use setResumeCheckpoint()?
+ACCC allows the user to set the attribute (EVENT_PROCESSING_BATCH_SIZE_s) to a batch size ( not exceeding 2000) for processing a collection. If the incoming collection within the called trigger ( see pe_test__c trigger sample) is greater than the user's batch size, the system uses **setResumeCheckpoint()** and Not **EventBus.RetryableException**. It will simply slice the collection into user specified batch size, process the records and exit the trigger. Subsequent calls will be invoked with the incoming collection starting at the LAST REPLAY ID processed successfully ( assuming user did NOT cause an exception). Why use setResumeCheckpoint()?
 * Any DML is **NOT** rolled back like EventBus.RetryableException
 * We **slice** the data into the Batch chunk specified by the invoker (controlled via attributes)
 * When the trigger fires AGAIN, **only** the event messages after the one with the specified replay ID are resent
@@ -149,7 +148,7 @@ slice the collection into user specified batch size, process the records and exi
 # Writing to Big Object
 In order for a define Platform Event to write to the Big Object (**accc_Org_Events__b**), there first **has to be an entry in the ACCC Platform Event Binding** metadata. Once that is done, and you use the default attributes ( which stores and serializes) you should see the results in the Big Object. The example below shows how the _ACCC_Log_Entry__e_ entry will cause a write to the Big Object.
 
-![PE to Big Object](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/merge-pe/imgs/accc_pe_to_bo.png)
+![PE to Big Object](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/accc_pe_to_bo.png)
 
 # Platform Events Document
 Further documentation can be found in [platform events document](https://github.com/bjanderson70/sf-platform-events/blob/master/PE-Framework.pdf)
