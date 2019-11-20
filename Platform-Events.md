@@ -37,7 +37,7 @@ Platform Event Model
 --------------------
 
 The Platform Event Model, *accc_IPlatformEventModel*, defines the behavior for
-processing platform events for publish or consumption.
+processing platform events for publish or consumption. Note, the sequence diagram below has a prefix of **evt_** which has since changed to **accc_**. Wherever you see the _evt__ prefix, substitute _accc__.
 
 ![Sequence Diagram](https://github.com/bjanderson70/sf-cross-cutting-concerns/blob/master/imgs/platform_event_sequence.png)
 
