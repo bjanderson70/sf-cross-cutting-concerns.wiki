@@ -51,6 +51,9 @@ The granularity of information per LogLevel is a follows:
 ## Behavior change
 As mentioned above there are five behaviors defined. User can defined new behaviors via inheritance. If there is a need to add new behavior, follow the other implementations such as **accc_ApexPublishEventLogger** or **accc_ApexObjectLogging**.
 
+## Sensitive Data
+The user of the logging framework **MUST REALIZE** when you send data to sink it is not masked or excluded. The framework does not **know** what data is considered sensitive; that is the responsibility of the user of the framework. Perhaps, in future versions this can be addressed. However, until then, **ANY** data **you** send to the logger will go to the sink.
+
 ## Run-time change
 The run-time behavior is changed via configuration as defined on this page [Use of Custom Metadata Type](https://github.com/bjanderson70/sf-cross-cutting-concerns/wiki/Custom-Metadata-Type). 
 
